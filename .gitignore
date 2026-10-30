@@ -1,0 +1,24 @@
+# .gitignore
+venv/
+venv2/
+frontend/node_modules/
+frontend/dist/
+backend/__pycache__/
+backend/app/__pycache__/
+backend/app/services/__pycache__/
+backend/app/services/detection/__pycache__/
+backend/app/services/rewriting/__pycache__/
+backend/app/routers/__pycache__/
+backend/.env
+.DS_Store
+.idea/
+.vscode/
+
+# ML datasets and models (per instructions: do not modify ML training dirs)
+ml/datasets/
+ml/models/
+ml/*.pt
+ml/*.bin
+ml/*.onnx
+ml/*.safetensors
+
