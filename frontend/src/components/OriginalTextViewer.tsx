@@ -1,6 +1,6 @@
 import React from 'react';
 import { DetectedSpan } from "../types";
-import { getTechniqueColors } from "./Legend";
+import { getTechniqueColors } from "../utils/techniqueColors";
 
 interface OriginalTextViewerProps {
   text: string;
@@ -40,10 +40,11 @@ export const OriginalTextViewer: React.FC<OriginalTextViewerProps> = ({
 
     const isSelected = selectedSpanIndex === idx;
     const techColors = getTechniqueColors(det.technique);
+    const displayName = det.technique ? det.technique.replace(/[_,-]/g, " ") : "Technique";
 
     const highlightClass = isSelected
-      ? "bg-amber-500/40 border-b-2 border-amber-400 text-amber-200 font-medium px-1 rounded cursor-pointer transition-colors shadow-sm"
-      : `${techColors.bg} border-b-2 ${techColors.border} ${techColors.text} hover:opacity-90 px-1 rounded cursor-pointer transition-colors font-medium`;
+      ? "bg-amber-500/50 border-b-2 border-amber-400 text-amber-100 font-medium px-1.5 py-0.5 rounded cursor-pointer transition-all shadow-md ring-1 ring-amber-400/50"
+      : `${techColors.bg} border-b-2 ${techColors.border} ${techColors.text} hover:opacity-90 px-1.5 py-0.5 rounded cursor-pointer transition-all font-medium shadow-xs`;
 
     const confPct = Math.round((det.technique_confidence ?? det.detection_confidence ?? 0) * 100);
 
@@ -52,11 +53,12 @@ export const OriginalTextViewer: React.FC<OriginalTextViewerProps> = ({
         key={`span-${idx}-${det.start}`}
         onClick={() => onSelectSpan(idx)}
         className={highlightClass}
-        title={`${det.technique} (${confPct}%)`}
+        title={`${displayName} (${confPct}%)`}
       >
         {text.substring(det.start, det.end)}
-        <span className="text-[10px] ml-1 px-1 rounded bg-slate-900 text-indigo-300 font-sans uppercase font-semibold">
-          {det.technique}
+        <span className="inline-flex items-center space-x-1 ml-1.5 px-1.5 py-0.2 rounded bg-slate-900/90 text-indigo-300 font-sans text-[10px] uppercase font-semibold border border-indigo-500/30">
+          <span className={`w-1 h-1 rounded-full ${techColors.dotBg}`} />
+          <span>{displayName}</span>
         </span>
       </mark>
     );
@@ -72,5 +74,5 @@ export const OriginalTextViewer: React.FC<OriginalTextViewerProps> = ({
     );
   }
 
-  return <div className="whitespace-pre-wrap text-sm leading-relaxed">{elements}</div>;
+  return <div className="whitespace-pre-wrap text-sm leading-relaxed tracking-wide">{elements}</div>;
 };

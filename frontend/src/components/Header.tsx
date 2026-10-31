@@ -18,7 +18,7 @@ export const Header: React.FC<HeaderProps> = ({ isMock, backendHealthy }) => {
             <div className="flex items-center space-x-2">
               <h1 className="text-xl font-bold tracking-tight text-white">RhetoricLens</h1>
               <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-medium">
-                MVP v0.1
+                MVP
               </span>
             </div>
             <p className="text-xs text-slate-400 hidden sm:block">
@@ -39,7 +39,7 @@ export const Header: React.FC<HeaderProps> = ({ isMock, backendHealthy }) => {
           {/* Model Mode Badge */}
           <div className="flex items-center space-x-1.5 text-xs px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300">
             <Cpu className="w-3.5 h-3.5" />
-            <span className="font-medium">Mock Span Detection</span>
+            <span className="font-medium">Model: DeBERTa</span>
           </div>
         </div>
       </div>
