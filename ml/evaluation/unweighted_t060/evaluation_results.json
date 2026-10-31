@@ -1,0 +1,613 @@
+{
+    "model": "D:\\Engineering\\5th sem\\NLP\\nlpel\\ml\\models\\deberta-propaganda-unweighted\\best",
+    "threshold": 0.6,
+    "evaluation_level": "character",
+    "validation_articles": 74,
+    "total_chunks": 284,
+    "total_characters": 341271,
+    "evaluated_characters": 341271,
+    "tokenizer_coverage_percentage": 100.0,
+    "precision": 0.5101987719845977,
+    "recall": 0.2951890655105973,
+    "f1": 0.3739939733760537,
+    "confusion_matrix": {
+        "true_negative": 298642,
+        "false_positive": 9413,
+        "false_negative": 23411,
+        "true_positive": 9805
+    },
+    "articles": [
+        {
+            "article_id": "111111114",
+            "characters": 2192,
+            "covered_characters": 1823,
+            "chunks": 2,
+            "ground_truth_positive": 102,
+            "predicted_positive": 0
+        },
+        {
+            "article_id": "111111133",
+            "characters": 4422,
+            "covered_characters": 3700,
+            "chunks": 3,
+            "ground_truth_positive": 115,
+            "predicted_positive": 68
+        },
+        {
+            "article_id": "111111134",
+            "characters": 2554,
+            "covered_characters": 2142,
+            "chunks": 2,
+            "ground_truth_positive": 156,
+            "predicted_positive": 135
+        },
+        {
+            "article_id": "111111136",
+            "characters": 2052,
+            "covered_characters": 1697,
+            "chunks": 2,
+            "ground_truth_positive": 136,
+            "predicted_positive": 83
+        },
+        {
+            "article_id": "111111137",
+            "characters": 3467,
+            "covered_characters": 2879,
+            "chunks": 2,
+            "ground_truth_positive": 50,
+            "predicted_positive": 47
+        },
+        {
+            "article_id": "696246189",
+            "characters": 3363,
+            "covered_characters": 2800,
+            "chunks": 3,
+            "ground_truth_positive": 174,
+            "predicted_positive": 31
+        },
+        {
+            "article_id": "696264594",
+            "characters": 8673,
+            "covered_characters": 7279,
+            "chunks": 6,
+            "ground_truth_positive": 497,
+            "predicted_positive": 584
+        },
+        {
+            "article_id": "698719689",
+            "characters": 3196,
+            "covered_characters": 2681,
+            "chunks": 2,
+            "ground_truth_positive": 200,
+            "predicted_positive": 10
+        },
+        {
+            "article_id": "700387229",
+            "characters": 3237,
+            "covered_characters": 2710,
+            "chunks": 2,
+            "ground_truth_positive": 290,
+            "predicted_positive": 119
+        },
+        {
+            "article_id": "701225819",
+            "characters": 6254,
+            "covered_characters": 5233,
+            "chunks": 5,
+            "ground_truth_positive": 493,
+            "predicted_positive": 1029
+        },
+        {
+            "article_id": "701553469",
+            "characters": 4282,
+            "covered_characters": 3599,
+            "chunks": 3,
+            "ground_truth_positive": 653,
+            "predicted_positive": 82
+        },
+        {
+            "article_id": "701933838",
+            "characters": 1353,
+            "covered_characters": 1143,
+            "chunks": 1,
+            "ground_truth_positive": 146,
+            "predicted_positive": 0
+        },
+        {
+            "article_id": "702077434",
+            "characters": 1963,
+            "covered_characters": 1629,
+            "chunks": 2,
+            "ground_truth_positive": 119,
+            "predicted_positive": 92
+        },
+        {
+            "article_id": "702077783",
+            "characters": 5512,
+            "covered_characters": 4602,
+            "chunks": 4,
+            "ground_truth_positive": 232,
+            "predicted_positive": 300
+        },
+        {
+            "article_id": "703821117",
+            "characters": 18738,
+            "covered_characters": 15626,
+            "chunks": 12,
+            "ground_truth_positive": 2536,
+            "predicted_positive": 1723
+        },
+        {
+            "article_id": "706501640",
+            "characters": 2411,
+            "covered_characters": 2007,
+            "chunks": 2,
+            "ground_truth_positive": 283,
+            "predicted_positive": 197
+        },
+        {
+            "article_id": "708071969",
+            "characters": 2770,
+            "covered_characters": 2316,
+            "chunks": 2,
+            "ground_truth_positive": 493,
+            "predicted_positive": 261
+        },
+        {
+            "article_id": "711622457",
+            "characters": 4624,
+            "covered_characters": 3833,
+            "chunks": 3,
+            "ground_truth_positive": 958,
+            "predicted_positive": 589
+        },
+        {
+            "article_id": "711964584",
+            "characters": 4706,
+            "covered_characters": 3896,
+            "chunks": 3,
+            "ground_truth_positive": 779,
+            "predicted_positive": 732
+        },
+        {
+            "article_id": "713130996",
+            "characters": 5394,
+            "covered_characters": 4491,
+            "chunks": 4,
+            "ground_truth_positive": 604,
+            "predicted_positive": 393
+        },
+        {
+            "article_id": "723844295",
+            "characters": 2698,
+            "covered_characters": 2252,
+            "chunks": 2,
+            "ground_truth_positive": 328,
+            "predicted_positive": 24
+        },
+        {
+            "article_id": "724095598",
+            "characters": 1558,
+            "covered_characters": 1319,
+            "chunks": 1,
+            "ground_truth_positive": 175,
+            "predicted_positive": 12
+        },
+        {
+            "article_id": "725824328",
+            "characters": 4408,
+            "covered_characters": 3681,
+            "chunks": 3,
+            "ground_truth_positive": 459,
+            "predicted_positive": 137
+        },
+        {
+            "article_id": "727405181",
+            "characters": 2406,
+            "covered_characters": 1982,
+            "chunks": 2,
+            "ground_truth_positive": 14,
+            "predicted_positive": 0
+        },
+        {
+            "article_id": "727493378",
+            "characters": 3209,
+            "covered_characters": 2689,
+            "chunks": 2,
+            "ground_truth_positive": 648,
+            "predicted_positive": 58
+        },
+        {
+            "article_id": "727497152",
+            "characters": 1146,
+            "covered_characters": 956,
+            "chunks": 1,
+            "ground_truth_positive": 178,
+            "predicted_positive": 0
+        },
+        {
+            "article_id": "727634031",
+            "characters": 13989,
+            "covered_characters": 11632,
+            "chunks": 9,
+            "ground_truth_positive": 203,
+            "predicted_positive": 88
+        },
+        {
+            "article_id": "727736557",
+            "characters": 5313,
+            "covered_characters": 4427,
+            "chunks": 4,
+            "ground_truth_positive": 505,
+            "predicted_positive": 229
+        },
+        {
+            "article_id": "728153988",
+            "characters": 761,
+            "covered_characters": 652,
+            "chunks": 1,
+            "ground_truth_positive": 0,
+            "predicted_positive": 0
+        },
+        {
+            "article_id": "729303442",
+            "characters": 4353,
+            "covered_characters": 3670,
+            "chunks": 3,
+            "ground_truth_positive": 596,
+            "predicted_positive": 162
+        },
+        {
+            "article_id": "729670169",
+            "characters": 2553,
+            "covered_characters": 2141,
+            "chunks": 2,
+            "ground_truth_positive": 44,
+            "predicted_positive": 35
+        },
+        {
+            "article_id": "729700539",
+            "characters": 2645,
+            "covered_characters": 2201,
+            "chunks": 2,
+            "ground_truth_positive": 0,
+            "predicted_positive": 18
+        },
+        {
+            "article_id": "730061195",
+            "characters": 2023,
+            "covered_characters": 1678,
+            "chunks": 2,
+            "ground_truth_positive": 0,
+            "predicted_positive": 0
+        },
+        {
+            "article_id": "730222442",
+            "characters": 2371,
+            "covered_characters": 1997,
+            "chunks": 2,
+            "ground_truth_positive": 69,
+            "predicted_positive": 1
+        },
+        {
+            "article_id": "730652769",
+            "characters": 815,
+            "covered_characters": 692,
+            "chunks": 1,
+            "ground_truth_positive": 0,
+            "predicted_positive": 0
+        },
+        {
+            "article_id": "731063195",
+            "characters": 3724,
+            "covered_characters": 3073,
+            "chunks": 3,
+            "ground_truth_positive": 15,
+            "predicted_positive": 0
+        },
+        {
+            "article_id": "738207834",
+            "characters": 23833,
+            "covered_characters": 19754,
+            "chunks": 16,
+            "ground_truth_positive": 2349,
+            "predicted_positive": 996
+        },
+        {
+            "article_id": "739140767",
+            "characters": 940,
+            "covered_characters": 793,
+            "chunks": 1,
+            "ground_truth_positive": 39,
+            "predicted_positive": 39
+        },
+        {
+            "article_id": "740808926",
+            "characters": 1740,
+            "covered_characters": 1471,
+            "chunks": 1,
+            "ground_truth_positive": 200,
+            "predicted_positive": 157
+        },
+        {
+            "article_id": "752287274",
+            "characters": 8571,
+            "covered_characters": 7142,
+            "chunks": 6,
+            "ground_truth_positive": 700,
+            "predicted_positive": 107
+        },
+        {
+            "article_id": "754131438",
+            "characters": 1553,
+            "covered_characters": 1314,
+            "chunks": 1,
+            "ground_truth_positive": 6,
+            "predicted_positive": 0
+        },
+        {
+            "article_id": "754231597",
+            "characters": 1502,
+            "covered_characters": 1263,
+            "chunks": 1,
+            "ground_truth_positive": 51,
+            "predicted_positive": 0
+        },
+        {
+            "article_id": "754348478",
+            "characters": 2825,
+            "covered_characters": 2364,
+            "chunks": 2,
+            "ground_truth_positive": 0,
+            "predicted_positive": 6
+        },
+        {
+            "article_id": "755170235",
+            "characters": 6455,
+            "covered_characters": 5420,
+            "chunks": 4,
+            "ground_truth_positive": 170,
+            "predicted_positive": 81
+        },
+        {
+            "article_id": "756114837",
+            "characters": 6035,
+            "covered_characters": 5042,
+            "chunks": 5,
+            "ground_truth_positive": 9,
+            "predicted_positive": 52
+        },
+        {
+            "article_id": "757171650",
+            "characters": 2991,
+            "covered_characters": 2494,
+            "chunks": 2,
+            "ground_truth_positive": 103,
+            "predicted_positive": 69
+        },
+        {
+            "article_id": "761546223",
+            "characters": 4695,
+            "covered_characters": 4002,
+            "chunks": 3,
+            "ground_truth_positive": 361,
+            "predicted_positive": 89
+        },
+        {
+            "article_id": "761610997",
+            "characters": 5697,
+            "covered_characters": 4750,
+            "chunks": 4,
+            "ground_truth_positive": 573,
+            "predicted_positive": 402
+        },
+        {
+            "article_id": "762340819",
+            "characters": 4861,
+            "covered_characters": 4061,
+            "chunks": 3,
+            "ground_truth_positive": 291,
+            "predicted_positive": 433
+        },
+        {
+            "article_id": "763260610",
+            "characters": 14583,
+            "covered_characters": 12046,
+            "chunks": 10,
+            "ground_truth_positive": 2177,
+            "predicted_positive": 891
+        },
+        {
+            "article_id": "764518567",
+            "characters": 11765,
+            "covered_characters": 9925,
+            "chunks": 7,
+            "ground_truth_positive": 479,
+            "predicted_positive": 169
+        },
+        {
+            "article_id": "770581969",
+            "characters": 2935,
+            "covered_characters": 2478,
+            "chunks": 2,
+            "ground_truth_positive": 47,
+            "predicted_positive": 0
+        },
+        {
+            "article_id": "774637726",
+            "characters": 3035,
+            "covered_characters": 2527,
+            "chunks": 2,
+            "ground_truth_positive": 147,
+            "predicted_positive": 84
+        },
+        {
+            "article_id": "776368676",
+            "characters": 4184,
+            "covered_characters": 3502,
+            "chunks": 3,
+            "ground_truth_positive": 643,
+            "predicted_positive": 754
+        },
+        {
+            "article_id": "776616374",
+            "characters": 5621,
+            "covered_characters": 4701,
+            "chunks": 4,
+            "ground_truth_positive": 118,
+            "predicted_positive": 240
+        },
+        {
+            "article_id": "780414700",
+            "characters": 18970,
+            "covered_characters": 15580,
+            "chunks": 13,
+            "ground_truth_positive": 3187,
+            "predicted_positive": 1211
+        },
+        {
+            "article_id": "782086447",
+            "characters": 43039,
+            "covered_characters": 35752,
+            "chunks": 28,
+            "ground_truth_positive": 553,
+            "predicted_positive": 2236
+        },
+        {
+            "article_id": "786527921",
+            "characters": 17326,
+            "covered_characters": 14439,
+            "chunks": 11,
+            "ground_truth_positive": 2158,
+            "predicted_positive": 347
+        },
+        {
+            "article_id": "786731884",
+            "characters": 4931,
+            "covered_characters": 4157,
+            "chunks": 4,
+            "ground_truth_positive": 1183,
+            "predicted_positive": 830
+        },
+        {
+            "article_id": "787759779",
+            "characters": 1079,
+            "covered_characters": 906,
+            "chunks": 1,
+            "ground_truth_positive": 93,
+            "predicted_positive": 1
+        },
+        {
+            "article_id": "787955075",
+            "characters": 3006,
+            "covered_characters": 2532,
+            "chunks": 2,
+            "ground_truth_positive": 300,
+            "predicted_positive": 123
+        },
+        {
+            "article_id": "789121798",
+            "characters": 4325,
+            "covered_characters": 3587,
+            "chunks": 3,
+            "ground_truth_positive": 908,
+            "predicted_positive": 134
+        },
+        {
+            "article_id": "789615291",
+            "characters": 13761,
+            "covered_characters": 11558,
+            "chunks": 9,
+            "ground_truth_positive": 1498,
+            "predicted_positive": 1055
+        },
+        {
+            "article_id": "790777028",
+            "characters": 3702,
+            "covered_characters": 3084,
+            "chunks": 3,
+            "ground_truth_positive": 125,
+            "predicted_positive": 175
+        },
+        {
+            "article_id": "793921939",
+            "characters": 7801,
+            "covered_characters": 6501,
+            "chunks": 5,
+            "ground_truth_positive": 206,
+            "predicted_positive": 190
+        },
+        {
+            "article_id": "795379208",
+            "characters": 5261,
+            "covered_characters": 4419,
+            "chunks": 3,
+            "ground_truth_positive": 220,
+            "predicted_positive": 49
+        },
+        {
+            "article_id": "795703371",
+            "characters": 4481,
+            "covered_characters": 3703,
+            "chunks": 3,
+            "ground_truth_positive": 213,
+            "predicted_positive": 179
+        },
+        {
+            "article_id": "999000136",
+            "characters": 3932,
+            "covered_characters": 3265,
+            "chunks": 3,
+            "ground_truth_positive": 416,
+            "predicted_positive": 376
+        },
+        {
+            "article_id": "999000154",
+            "characters": 1732,
+            "covered_characters": 1437,
+            "chunks": 1,
+            "ground_truth_positive": 394,
+            "predicted_positive": 112
+        },
+        {
+            "article_id": "999000599",
+            "characters": 2217,
+            "covered_characters": 1870,
+            "chunks": 2,
+            "ground_truth_positive": 418,
+            "predicted_positive": 122
+        },
+        {
+            "article_id": "999000849",
+            "characters": 4102,
+            "covered_characters": 3450,
+            "chunks": 3,
+            "ground_truth_positive": 80,
+            "predicted_positive": 19
+        },
+        {
+            "article_id": "999000894",
+            "characters": 5575,
+            "covered_characters": 4705,
+            "chunks": 4,
+            "ground_truth_positive": 289,
+            "predicted_positive": 19
+        },
+        {
+            "article_id": "999001188",
+            "characters": 2583,
+            "covered_characters": 2125,
+            "chunks": 2,
+            "ground_truth_positive": 165,
+            "predicted_positive": 201
+        },
+        {
+            "article_id": "999001241",
+            "characters": 2441,
+            "covered_characters": 2024,
+            "chunks": 2,
+            "ground_truth_positive": 97,
+            "predicted_positive": 31
+        }
+    ]
+}

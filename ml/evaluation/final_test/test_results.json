@@ -1,0 +1,26 @@
+{
+  "model": "D:\\Engineering\\5th sem\\NLP\\nlpel\\ml\\models\\deberta-propaganda-final\\best",
+  "split_file": "D:\\Engineering\\5th sem\\NLP\\nlpel\\ml\\training\\splits\\article_split_final.json",
+  "evaluation_level": "character",
+  "threshold": 0.4,
+  "threshold_source": "selected on validation split before test evaluation",
+  "test_articles": 56,
+  "total_chunks": 241,
+  "total_characters": 349544,
+  "evaluated_non_whitespace_characters": 290902,
+  "tokenizer_coverage_non_whitespace_over_all_characters_percentage": 83.22328519442473,
+  "precision": 0.36360349415712134,
+  "recall": 0.675343164907191,
+  "f1": 0.4727040264733809,
+  "confusion_matrix": {
+    "true_negative": 209672,
+    "false_positive": 44003,
+    "false_negative": 12086,
+    "true_positive": 25141
+  },
+  "error_region_counts": {
+    "total": 5191,
+    "false_positive": 4145,
+    "false_negative": 1046
+  }
+}

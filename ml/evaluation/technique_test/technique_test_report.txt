@@ -1,0 +1,20 @@
+                                    precision    recall  f1-score   support
+
+               Appeal_to_Authority       0.15      0.28      0.20        18
+          Appeal_to_fear-prejudice       0.34      0.47      0.40        64
+    Bandwagon,Reductio_ad_hitlerum       0.10      0.10      0.10        10
+           Black-and-White_Fallacy       0.03      0.06      0.04        16
+         Causal_Oversimplification       0.31      0.40      0.35        45
+                             Doubt       0.58      0.69      0.63        71
+         Exaggeration,Minimisation       0.28      0.32      0.30        62
+                       Flag-Waving       0.65      0.53      0.59        32
+                   Loaded_Language       0.74      0.49      0.59       295
+             Name_Calling,Labeling       0.55      0.53      0.54       114
+                        Repetition       0.44      0.41      0.42        96
+                           Slogans       0.29      0.50      0.37        10
+       Thought-terminating_Cliches       0.08      0.15      0.11        13
+Whataboutism,Straw_Men,Red_Herring       0.09      0.17      0.12        12
+
+                          accuracy                           0.46       858
+                         macro avg       0.33      0.36      0.34       858
+                      weighted avg       0.52      0.46      0.48       858

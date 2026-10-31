@@ -1,10 +1,30 @@
 from fastapi import APIRouter, HTTPException
 from app.schemas import AnalyzeRequest, AnalyzeResponse
 from app.config import get_settings
+from app.services.detection.deberta import DebertaDetectionProvider
 from app.services.detection.mock import MockDetectionProvider
 
 router = APIRouter()
 settings = get_settings()
+
+# Initialize detection provider singleton on startup / first import
+_detector = None
+
+def get_detector():
+    global _detector
+    if _detector is None:
+        try:
+            _detector = DebertaDetectionProvider(
+                detection_model_path=settings.detection_model_path,
+                technique_model_path=settings.technique_model_path,
+                technique_label_map_path=settings.technique_label_map_path,
+                device_str=settings.inference_device,
+                threshold=settings.detection_threshold
+            )
+        except Exception as e:
+            print(f"WARNING: Failed to load real DeBERTa models ({e}). Falling back to MockDetectionProvider.")
+            _detector = MockDetectionProvider()
+    return _detector
 
 @router.post("/analyze", response_model=AnalyzeResponse)
 async def analyze_text(request: AnalyzeRequest):
@@ -17,7 +37,7 @@ async def analyze_text(request: AnalyzeRequest):
             detail=f"Text exceeds maximum length of {settings.max_text_length} characters."
         )
 
-    provider = MockDetectionProvider()
+    provider = get_detector()
     detections = provider.detect(request.text)
 
     return AnalyzeResponse(
