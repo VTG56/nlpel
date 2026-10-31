@@ -3,7 +3,8 @@ export interface DetectedSpan {
   start: number;
   end: number;
   technique: string;
-  confidence: number;
+  detection_confidence: number;
+  technique_confidence: number;
   explanation: string;
 }
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import { DetectedSpan } from "../types";
+import { getTechniqueColors } from "./Legend";
 
 interface OriginalTextViewerProps {
   text: string;
@@ -38,16 +39,20 @@ export const OriginalTextViewer: React.FC<OriginalTextViewerProps> = ({
     }
 
     const isSelected = selectedSpanIndex === idx;
+    const techColors = getTechniqueColors(det.technique);
+
     const highlightClass = isSelected
       ? "bg-amber-500/40 border-b-2 border-amber-400 text-amber-200 font-medium px-1 rounded cursor-pointer transition-colors shadow-sm"
-      : "bg-indigo-500/25 border-b-2 border-indigo-400 text-indigo-200 hover:bg-indigo-500/35 px-1 rounded cursor-pointer transition-colors";
+      : `${techColors.bg} border-b-2 ${techColors.border} ${techColors.text} hover:opacity-90 px-1 rounded cursor-pointer transition-colors font-medium`;
+
+    const confPct = Math.round((det.technique_confidence ?? det.detection_confidence ?? 0) * 100);
 
     elements.push(
       <mark
         key={`span-${idx}-${det.start}`}
         onClick={() => onSelectSpan(idx)}
         className={highlightClass}
-        title={`${det.technique} (${Math.round(det.confidence * 100)}%)`}
+        title={`${det.technique} (${confPct}%)`}
       >
         {text.substring(det.start, det.end)}
         <span className="text-[10px] ml-1 px-1 rounded bg-slate-900 text-indigo-300 font-sans uppercase font-semibold">

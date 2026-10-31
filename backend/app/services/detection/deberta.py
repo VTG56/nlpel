@@ -157,12 +157,22 @@ class DebertaDetectionProvider(DetectionProvider):
             if not span_text.strip():
                 continue
 
-            # Calculate average confidence for span
-            span_probs = mean_probs[start:end]
-            confidence = float(np.mean(span_probs)) if len(span_probs) > 0 else self.threshold
+            # Trim leading/trailing whitespace artifacts from span boundaries while adjusting start/end accurately
+            l_strip_len = len(span_text) - len(span_text.lstrip())
+            r_strip_len = len(span_text) - len(span_text.rstrip())
+            start += l_strip_len
+            end -= r_strip_len
+            span_text = text[start:end]
 
-            # Classify technique using Model B
-            technique, tech_conf, explanation = self.technique_classifier.classify(text, span_text, start, end)
+            if not span_text.strip() or len(span_text) < 2:
+                continue
+
+            # Calculate detection confidence (Model A average probability across span)
+            span_probs = mean_probs[start:end]
+            detection_conf = float(np.mean(span_probs)) if len(span_probs) > 0 else self.threshold
+
+            # Classify technique using Model B (returns technique, technique_confidence, explanation)
+            technique, technique_conf, explanation = self.technique_classifier.classify(text, span_text, start, end)
 
             detected_spans.append(
                 DetectedSpan(
@@ -170,7 +180,8 @@ class DebertaDetectionProvider(DetectionProvider):
                     start=start,
                     end=end,
                     technique=technique,
-                    confidence=round(confidence, 2),
+                    detection_confidence=round(detection_conf, 2),
+                    technique_confidence=round(technique_conf, 2),
                     explanation=explanation
                 )
             )

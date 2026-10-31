@@ -20,7 +20,8 @@ class DetectedSpan(BaseModel):
     start: int
     end: int
     technique: str
-    confidence: float = Field(ge=0.0, le=1.0)
+    detection_confidence: float = Field(ge=0.0, le=1.0)
+    technique_confidence: float = Field(ge=0.0, le=1.0)
     explanation: str
 
 class AnalyzeRequest(BaseModel):

@@ -1,5 +1,6 @@
 import React from 'react';
 import { DetectedSpan } from "../types";
+import { getTechniqueColors } from "./Legend";
 import { AlertCircle, ChevronRight, HelpCircle } from 'lucide-react';
 
 interface TechniqueListProps {
@@ -25,7 +26,9 @@ export const TechniqueList: React.FC<TechniqueListProps> = ({
     <div className="space-y-3">
       {detections.map((det, idx) => {
         const isSelected = selectedSpanIndex === idx;
-        const confidencePct = Math.round(det.confidence * 100);
+        const detConfPct = Math.round((det.detection_confidence ?? 0) * 100);
+        const techConfPct = Math.round((det.technique_confidence ?? 0) * 100);
+        const techColors = getTechniqueColors(det.technique);
 
         return (
           <div
@@ -38,12 +41,12 @@ export const TechniqueList: React.FC<TechniqueListProps> = ({
             }`}
           >
             <div className="flex items-start justify-between gap-2">
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+              <span className={`text-xs font-semibold px-2.5 py-1 rounded-lg border ${techColors.badge}`}>
                 {det.technique}
               </span>
-              <div className="flex items-center space-x-1.5 text-xs text-slate-400">
-                <span>Confidence:</span>
-                <span className="font-semibold text-slate-200">{confidencePct}%</span>
+              <div className="flex flex-col items-end text-[10px] text-slate-400 space-y-0.5">
+                <div>Detection Conf: <span className="font-semibold text-slate-200">{detConfPct}%</span></div>
+                <div>Technique Conf: <span className="font-semibold text-slate-200">{techConfPct}%</span></div>
               </div>
             </div>
 
