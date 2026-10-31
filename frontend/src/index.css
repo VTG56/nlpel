@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
-body {
-  font-family: 'Inter', sans-serif;
+@layer base {
+  body {
+    font-family: 'Comfortaa', 'Inter', sans-serif;
+  }
 }
 
 /* Custom scrollbars for analysis panels */
