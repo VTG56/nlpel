@@ -1,0 +1,28 @@
+{
+  "model_path": "C:\\Users\\LENOVO -4HIN\\OneDrive\\Desktop\\nlp2\\nlpel\\ml\\models\\electra-argument-extractor\\best",
+  "dataset": "giocantona/argument-mining-acc-windowfix-fulldoc",
+  "splits": {
+    "val_docs": 48,
+    "test_docs": 50
+  },
+  "chunks": {
+    "val": 224,
+    "test": 253
+  },
+  "validation_metrics": {
+    "loss": 0.625,
+    "accuracy": 0.7579,
+    "macro_precision": 0.6868,
+    "macro_recall": 0.6834,
+    "macro_f1": 0.6774,
+    "weighted_f1": 0.7556
+  },
+  "test_metrics": {
+    "loss": 0.715,
+    "accuracy": 0.7146,
+    "macro_precision": 0.6357,
+    "macro_recall": 0.633,
+    "macro_f1": 0.6271,
+    "weighted_f1": 0.7115
+  }
+}

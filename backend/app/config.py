@@ -9,6 +9,8 @@ class Settings(BaseSettings):
     detection_model_path: str = "../ml/models/deberta-propaganda-final/best"
     technique_model_path: str = "../ml/models/deberta-technique-balanced/best"
     technique_label_map_path: str = "../ml/processed/techniques_final/label_map.json"
+    argument_model_path: str = "../ml/models/electra-argument-extractor/best"
+    stance_model_path: str = "../ml/models/electra-stance-classifier/best"
     inference_device: str = "cpu"
     detection_threshold: float = 0.40
 

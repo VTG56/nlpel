@@ -3,6 +3,7 @@ import { AnalyzeResponse } from '../types';
 import { OriginalTextViewer } from './OriginalTextViewer';
 import { TechniqueList } from './TechniqueList';
 import { NeutralRewritePanel } from './NeutralRewritePanel';
+import { ClaimEvidencePanel } from './ClaimEvidencePanel';
 import { Legend } from './Legend';
 import { FileText, Sparkles, ArrowLeft } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -14,7 +15,7 @@ interface ResultsSectionProps {
 
 export const ResultsSection: React.FC<ResultsSectionProps> = ({ analysis, onReset }) => {
   const [selectedSpanIndex, setSelectedSpanIndex] = useState<number | null>(null);
-  const [activeTab, setActiveTab] = useState<'highlights' | 'rewrite'>('highlights');
+  const [activeTab, setActiveTab] = useState<'highlights' | 'rewrite' | 'arguments'>('highlights');
 
   return (
     <motion.div
@@ -95,6 +96,23 @@ export const ResultsSection: React.FC<ResultsSectionProps> = ({ analysis, onRese
                 )}
                 <span className="relative z-10">Neutral Rewrite</span>
               </button>
+              <button
+                onClick={() => setActiveTab('arguments')}
+                className={`relative px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                  activeTab === 'arguments'
+                    ? 'text-white'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                {activeTab === 'arguments' && (
+                  <motion.div
+                    layoutId="activeTabIndicator"
+                    className="absolute inset-0 bg-indigo-600 rounded-lg shadow-md"
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  />
+                )}
+                <span className="relative z-10">Claims &amp; Evidence</span>
+              </button>
             </div>
           </div>
 
@@ -118,7 +136,7 @@ export const ResultsSection: React.FC<ResultsSectionProps> = ({ analysis, onRese
                   />
                 </div>
               </motion.div>
-            ) : (
+            ) : activeTab === 'rewrite' ? (
               <motion.div
                 key="rewrite"
                 initial={{ opacity: 0, x: 8 }}
@@ -132,6 +150,19 @@ export const ResultsSection: React.FC<ResultsSectionProps> = ({ analysis, onRese
                     originalText={analysis.original_text}
                     detections={analysis.detections}
                   />
+                </div>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="arguments"
+                initial={{ opacity: 0, x: 8 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -8 }}
+                transition={{ duration: 0.2 }}
+                className="flex-1 flex flex-col"
+              >
+                <div className="bg-slate-950 border border-slate-800/80 rounded-xl p-5 flex-1 overflow-y-auto max-h-[600px] shadow-inner">
+                  <ClaimEvidencePanel originalText={analysis.original_text} />
                 </div>
               </motion.div>
             )}

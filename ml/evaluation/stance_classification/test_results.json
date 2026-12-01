@@ -1,0 +1,22 @@
+{
+  "model_path": "C:\\Users\\LENOVO -4HIN\\OneDrive\\Desktop\\nlp2\\nlpel\\ml\\models\\electra-stance-classifier\\best",
+  "dataset": "tasksource/perspectrum",
+  "splits": {
+    "validation": 910,
+    "test": 1204
+  },
+  "validation_metrics": {
+    "loss": 0.5975,
+    "accuracy": 0.6912,
+    "macro_precision": 0.6994,
+    "macro_recall": 0.6867,
+    "macro_f1": 0.6845
+  },
+  "test_metrics": {
+    "loss": 0.6171,
+    "accuracy": 0.6678,
+    "macro_precision": 0.6675,
+    "macro_recall": 0.664,
+    "macro_f1": 0.6641
+  }
+}

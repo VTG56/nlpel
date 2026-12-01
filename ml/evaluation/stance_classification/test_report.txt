@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+     SUPPORT     0.6691    0.7323    0.6992       635
+   UNDERMINE     0.6660    0.5958    0.6289       569
+
+    accuracy                         0.6678      1204
+   macro avg     0.6675    0.6640    0.6641      1204
+weighted avg     0.6676    0.6678    0.6660      1204

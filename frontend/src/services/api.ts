@@ -1,6 +1,12 @@
 const API_BASE = "http://localhost:8000/api";
 
-import { ExtractResponse, AnalyzeResponse, RewriteResponse, DetectedSpan } from "../types";
+import {
+  ExtractResponse,
+  AnalyzeResponse,
+  RewriteResponse,
+  DetectedSpan,
+  ArgumentExtractResponse,
+} from "../types";
 
 export async function checkHealth(): Promise<{ status: string; version: string }> {
   const res = await fetch(`${API_BASE}/health`);
@@ -55,6 +61,21 @@ export async function rewriteText(text: string, detections: DetectedSpan[]): Pro
   if (!res.ok) {
     const err = await res.json().catch(() => ({ detail: "Rewriting failed" }));
     throw new Error(err.detail || "Rewriting failed");
+  }
+
+  return res.json();
+}
+
+export async function extractArguments(text: string): Promise<ArgumentExtractResponse> {
+  const res = await fetch(`${API_BASE}/arguments/extract`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text }),
+  });
+
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: "Claim & evidence extraction failed" }));
+    throw new Error(err.detail || "Claim & evidence extraction failed");
   }
 
   return res.json();

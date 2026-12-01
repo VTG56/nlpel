@@ -9,6 +9,8 @@ backend/app/services/__pycache__/
 backend/app/services/detection/__pycache__/
 backend/app/services/rewriting/__pycache__/
 backend/app/routers/__pycache__/
+**/__pycache__/
+.pytest_cache/
 backend/.env
 .DS_Store
 .idea/

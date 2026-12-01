@@ -39,6 +39,16 @@ RhetoricLens is an NLP-powered propaganda and manipulation analysis application 
 - Gracefully handles unconfigured API keys (returns 503 configuration notice without breaking the rest of the application).
 - Created copy-to-clipboard functionality for the neutral rewrite.
 
+### PHASE 5 — Claim and Evidence Extraction
+- Downloaded and saved two Hugging Face datasets locally under `ml/datasets/`:
+  - `ml/datasets/argument_mining/` (`giocantona/argument-mining-acc-windowfix-fulldoc`: 388 train / 48 validation / 50 test documents with BIO `CLAIM` & `PREMISE` spans)
+  - `ml/datasets/perspectrum/` (`tasksource/perspectrum`: 2,939 train / 910 validation / 1,204 test claim-perspective pairs with `SUPPORT` / `UNDERMINE` labels)
+- Trained two compact CPU-friendly ELECTRA-small models (`~51.5 MB` each):
+  - **Model 3A (`ml/models/electra-argument-extractor/best`)**: BIO token classifier for claims & premises — held-out test `accuracy: 0.7146`, `macro_f1: 0.6271`, `weighted_f1: 0.7115` (`ml/evaluation/argument_extraction/test_results.json`).
+  - **Model 3B (`ml/models/electra-stance-classifier/best`)**: Claim–evidence stance classifier (`SUPPORT` vs `UNDERMINE`) — held-out test `accuracy: 0.6678`, `macro_f1: 0.6641`, `weighted_f1: 0.6660` (`ml/evaluation/stance_classification/test_results.json`).
+- Implemented `ArgumentExtractor` (`backend/app/services/arguments/extractor.py`) and `POST /api/arguments/extract` (`backend/app/routers/arguments.py`) to return `main_claim`, `claim`, `evidence`, `supporting_statement`, `counterargument`, and `unsupported_assertion` spans with exact character offsets, relationships (`supports`, `challenges`, `elaborates`), and evidence verification disclaimer.
+- Added the **Claims & Evidence** tab (`frontend/src/components/ClaimEvidencePanel.tsx`) in `ResultsSection.tsx` with role filters, highlighted spans, and relation cards.
+
 ---
 
 ## API Endpoints (`/api`)
@@ -49,6 +59,7 @@ RhetoricLens is an NLP-powered propaganda and manipulation analysis application 
 | `POST` | `/api/extract` | Accepts file (`.pdf`, `.docx`, `.txt`) or pasted text, extracts and normalizes text |
 | `POST` | `/api/analyze` | Accepts text, runs detection provider, returns structured spans and confidence |
 | `POST` | `/api/rewrite` | Accepts text and spans, returns neutral rewrite via Gemini LLM |
+| `POST` | `/api/arguments/extract` | Extracts claims, evidence, counterarguments, unsupported assertions, and relations |
 
 ---
 

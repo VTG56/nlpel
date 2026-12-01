@@ -66,6 +66,7 @@ CORS_ORIGINS=http://localhost:5173,http://localhost:3000
 - `POST /api/extract` — Extract text from uploaded document (`.pdf`, `.docx`, `.txt`) or pasted text
 - `POST /api/analyze` — Analyze text for manipulative rhetoric spans and techniques
 - `POST /api/rewrite` — Generate a neutral rewrite preserving factual claims and attribution
+- `POST /api/arguments/extract` — Extract claims, supporting evidence, counterarguments, unsupported assertions, and argument relations
 
 ---
 
@@ -76,3 +77,24 @@ CORS_ORIGINS=http://localhost:5173,http://localhost:3000
 3. Implement `detect(self, text: str) -> list[DetectedSpan]` to run your DeBERTa model inference, returning exact character start/end offsets, technique labels, confidence scores, and explanations.
 4. Set `is_mock = False` and update `model_version`.
 5. Update `backend/app/routers/analyze.py` to instantiate your `DebertaDetectionProvider` instead of `MockDetectionProvider`.
+
+---
+
+## Datasets & Phase 5 Models Setup (Teammate Guide)
+
+- **Phases 2–3 (Propaganda Span & Technique Detection)**:
+  - **Dataset**: SemEval-2020 Task 11 (`ml/datasets/semeval2020/`, extracted from `datasets.zip`)
+  - **Models**: `deberta-propaganda-final/best` and `deberta-technique-balanced/best` (`ml/models/`, extracted from `models_share.zip`)
+- **Phase 5 (Claim & Evidence Extraction)**:
+  - **Dataset 1 (Claim & Premise Span Extraction)**: [`giocantona/argument-mining-acc-windowfix-fulldoc`](https://huggingface.co/datasets/giocantona/argument-mining-acc-windowfix-fulldoc) (388 train / 48 validation / 50 test documents with `O`, `B/I-PREMISE`, `B/I-CLAIM` BIO tags; ~1.5 MB)
+  - **Dataset 2 (Support vs. Counterargument Stance)**: [`tasksource/perspectrum`](https://huggingface.co/datasets/tasksource/perspectrum) (2,939 train / 910 validation / 1,204 test claim–perspective pairs with `SUPPORT` / `UNDERMINE` labels)
+  - Download both Phase 5 datasets locally:
+    ```bash
+    pip install datasets
+    python ml/training/prepare_argument_datasets.py
+    ```
+  - Train / evaluate the two compact `~51.5 MB` ELECTRA-small models (or copy `ml/models/electra-argument-extractor/best` and `ml/models/electra-stance-classifier/best` from a teammate):
+    ```bash
+    python ml/training/train_argument_extractor.py
+    python ml/training/train_stance_classifier.py
+    ```

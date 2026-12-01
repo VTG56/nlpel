@@ -44,3 +44,45 @@ class RewriteResponse(BaseModel):
 
 class ErrorResponse(BaseModel):
     detail: str
+
+
+class ArgumentComponent(BaseModel):
+    id: str
+    role: str
+    text: str
+    start: int
+    end: int
+    confidence: float = Field(ge=0.0, le=1.0)
+    is_supported: Optional[bool] = None
+    has_concrete_evidence: Optional[bool] = None
+    evidence_note: Optional[str] = None
+
+
+class ArgumentRelation(BaseModel):
+    source_id: str
+    target_id: str
+    relation: str
+    confidence: float = Field(ge=0.0, le=1.0)
+
+
+class ArgumentExtractSummary(BaseModel):
+    total_components: int
+    main_claims: int
+    claims: int
+    evidence: int
+    supporting_statements: int
+    counterarguments: int
+    unsupported_assertions: int
+
+
+class ArgumentExtractRequest(BaseModel):
+    text: str
+
+
+class ArgumentExtractResponse(BaseModel):
+    original_text: str
+    components: List[ArgumentComponent]
+    relations: List[ArgumentRelation]
+    summary: ArgumentExtractSummary
+    model_version: str
+    disclaimer: str
