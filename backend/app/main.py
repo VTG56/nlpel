@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import logging
 
 from app.config import get_settings
-from app.routers import health, extract, analyze, rewrite, arguments
+from app.routers import health, extract, analyze, rewrite, arguments, fallacy, history
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("rhetoriclens")
@@ -31,6 +31,8 @@ app.include_router(extract.router, prefix="/api", tags=["Extract"])
 app.include_router(analyze.router, prefix="/api", tags=["Analyze"])
 app.include_router(rewrite.router, prefix="/api", tags=["Rewrite"])
 app.include_router(arguments.router, prefix="/api/arguments", tags=["Arguments"])
+app.include_router(fallacy.router, prefix="/api/fallacies", tags=["Fallacies"])
+app.include_router(history.router, prefix="/api/history", tags=["History"])
 
 @app.on_event("startup")
 async def startup_event():

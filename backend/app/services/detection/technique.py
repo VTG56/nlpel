@@ -5,6 +5,7 @@ import torch
 import torch.nn.functional as F
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 import google.generativeai as genai
+from app.config import get_settings
 
 class TechniqueClassifier:
     """Classifies detected propaganda spans into 14 SemEval techniques and generates grounded explanations."""
@@ -60,10 +61,12 @@ class TechniqueClassifier:
 
     def generate_explanation(self, span_text: str, technique: str, confidence: float, context: str) -> str:
         """Generate a grounded explanation using Gemini if available, or a smart deterministic fallback."""
-        # Try generating via Gemini if API key is configured in genai
-        try:
-            model = genai.GenerativeModel("gemini-3.6-flash")
-            prompt = f"""You are an expert computational rhetorician explaining propaganda and manipulation analysis results.
+        settings = get_settings()
+        if settings.gemini_api_key and settings.gemini_api_key != "your-gemini-api-key-here":
+            try:
+                genai.configure(api_key=settings.gemini_api_key)
+                model = genai.GenerativeModel("gemini-3.6-flash")
+                prompt = f"""You are an expert computational rhetorician explaining propaganda and manipulation analysis results.
 Explain why the detected text span was classified under the rhetorical technique "{technique}".
 
 Rules:
@@ -78,11 +81,11 @@ Context where the span appears:
 
 Return ONLY the concise explanation paragraph.
 """
-            response = model.generate_content(prompt)
-            if response and response.text:
-                return response.text.strip()
-        except Exception:
-            pass
+                response = model.generate_content(prompt, request_options={"timeout": 10})
+                if response and response.text:
+                    return response.text.strip()
+            except Exception:
+                pass
 
         # Smart deterministic fallback explanation
         display_name = technique.replace("_", " ")

@@ -1,21 +1,50 @@
 import React, { useState } from 'react';
-import { AnalyzeResponse } from '../types';
+import {
+  AnalyzeResponse,
+  ArgumentExtractResponse,
+  FallacyDetectResponse,
+  RewriteResponse,
+} from '../types';
 import { OriginalTextViewer } from './OriginalTextViewer';
 import { TechniqueList } from './TechniqueList';
 import { NeutralRewritePanel } from './NeutralRewritePanel';
 import { ClaimEvidencePanel } from './ClaimEvidencePanel';
+import { LogicalFallacyPanel } from './LogicalFallacyPanel';
 import { Legend } from './Legend';
-import { FileText, Sparkles, ArrowLeft } from 'lucide-react';
+import { FileText, Sparkles, ArrowLeft, Bookmark, Check, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface ResultsSectionProps {
   analysis: AnalyzeResponse;
   onReset: () => void;
+  initialRewrite?: RewriteResponse | null;
+  initialArguments?: ArgumentExtractResponse | null;
+  initialFallacies?: FallacyDetectResponse | null;
+  onRewriteLoaded?: (rewrite: RewriteResponse) => void;
+  onArgumentsLoaded?: (data: ArgumentExtractResponse) => void;
+  onFallaciesLoaded?: (data: FallacyDetectResponse) => void;
+  onSaveAnalysis?: () => void;
+  isSaving?: boolean;
+  savedRecordId?: string | null;
+  saveError?: string | null;
 }
 
-export const ResultsSection: React.FC<ResultsSectionProps> = ({ analysis, onReset }) => {
+export const ResultsSection: React.FC<ResultsSectionProps> = ({
+  analysis,
+  onReset,
+  initialRewrite = null,
+  initialArguments = null,
+  initialFallacies = null,
+  onRewriteLoaded,
+  onArgumentsLoaded,
+  onFallaciesLoaded,
+  onSaveAnalysis,
+  isSaving = false,
+  savedRecordId = null,
+  saveError = null,
+}) => {
   const [selectedSpanIndex, setSelectedSpanIndex] = useState<number | null>(null);
-  const [activeTab, setActiveTab] = useState<'highlights' | 'rewrite' | 'arguments'>('highlights');
+  const [activeTab, setActiveTab] = useState<'highlights' | 'rewrite' | 'arguments' | 'fallacies'>('highlights');
 
   return (
     <motion.div
@@ -36,7 +65,7 @@ export const ResultsSection: React.FC<ResultsSectionProps> = ({ analysis, onRese
           <span>Analyze Another Article</span>
         </motion.button>
 
-        <div className="flex items-center space-x-3 text-xs">
+        <div className="flex flex-wrap items-center gap-3 text-xs">
           <div className="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800/80 text-slate-300 shadow-inner flex items-center space-x-2">
             <span className="text-slate-500">Model:</span>
             <span className="font-mono text-indigo-400 font-semibold">{analysis.model_version}</span>
@@ -45,8 +74,41 @@ export const ResultsSection: React.FC<ResultsSectionProps> = ({ analysis, onRese
             <span className="text-slate-500">Detections:</span>
             <span className="font-bold text-amber-400">{analysis.detections.length} spans</span>
           </div>
+          {onSaveAnalysis && (
+            <button
+              type="button"
+              onClick={onSaveAnalysis}
+              disabled={isSaving}
+              className={`px-3.5 py-2 rounded-xl text-xs font-medium inline-flex items-center space-x-1.5 border transition-colors ${
+                savedRecordId
+                  ? 'bg-emerald-600/20 border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/30'
+                  : 'bg-indigo-600 hover:bg-indigo-500 border-indigo-500 text-white shadow-sm'
+              } disabled:opacity-50`}
+            >
+              {isSaving ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : savedRecordId ? (
+                <Check className="w-3.5 h-3.5" />
+              ) : (
+                <Bookmark className="w-3.5 h-3.5" />
+              )}
+              <span>
+                {isSaving
+                  ? 'Saving...'
+                  : savedRecordId
+                  ? 'Saved to History'
+                  : 'Save Analysis'}
+              </span>
+            </button>
+          )}
         </div>
       </div>
+
+      {saveError && (
+        <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs">
+          Could not save analysis to history: {saveError}
+        </div>
+      )}
 
       {/* Main Results Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -113,6 +175,23 @@ export const ResultsSection: React.FC<ResultsSectionProps> = ({ analysis, onRese
                 )}
                 <span className="relative z-10">Claims &amp; Evidence</span>
               </button>
+              <button
+                onClick={() => setActiveTab('fallacies')}
+                className={`relative px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                  activeTab === 'fallacies'
+                    ? 'text-white'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                {activeTab === 'fallacies' && (
+                  <motion.div
+                    layoutId="activeTabIndicator"
+                    className="absolute inset-0 bg-indigo-600 rounded-lg shadow-md"
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  />
+                )}
+                <span className="relative z-10">Logical Fallacies</span>
+              </button>
             </div>
           </div>
 
@@ -149,10 +228,12 @@ export const ResultsSection: React.FC<ResultsSectionProps> = ({ analysis, onRese
                   <NeutralRewritePanel
                     originalText={analysis.original_text}
                     detections={analysis.detections}
+                    initialRewrite={initialRewrite}
+                    onRewriteLoaded={onRewriteLoaded}
                   />
                 </div>
               </motion.div>
-            ) : (
+            ) : activeTab === 'arguments' ? (
               <motion.div
                 key="arguments"
                 initial={{ opacity: 0, x: 8 }}
@@ -162,7 +243,28 @@ export const ResultsSection: React.FC<ResultsSectionProps> = ({ analysis, onRese
                 className="flex-1 flex flex-col"
               >
                 <div className="bg-slate-950 border border-slate-800/80 rounded-xl p-5 flex-1 overflow-y-auto max-h-[600px] shadow-inner">
-                  <ClaimEvidencePanel originalText={analysis.original_text} />
+                  <ClaimEvidencePanel
+                    originalText={analysis.original_text}
+                    initialData={initialArguments}
+                    onDataLoaded={onArgumentsLoaded}
+                  />
+                </div>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="fallacies"
+                initial={{ opacity: 0, x: 8 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -8 }}
+                transition={{ duration: 0.2 }}
+                className="flex-1 flex flex-col"
+              >
+                <div className="bg-slate-950 border border-slate-800/80 rounded-xl p-5 flex-1 overflow-y-auto max-h-[600px] shadow-inner">
+                  <LogicalFallacyPanel
+                    originalText={analysis.original_text}
+                    initialData={initialFallacies}
+                    onDataLoaded={onFallaciesLoaded}
+                  />
                 </div>
               </motion.div>
             )}

@@ -66,11 +66,126 @@ export interface ArgumentExtractSummary {
   unsupported_assertions: number;
 }
 
+export interface ArgumentGraphNode {
+  id: string;
+  role: ArgumentRole;
+  text: string;
+  start: number;
+  end: number;
+  confidence: number;
+  is_supported?: boolean | null;
+  has_concrete_evidence?: boolean | null;
+  evidence_note?: string | null;
+  in_degree: number;
+  out_degree: number;
+}
+
+export interface ArgumentGraphEdge {
+  id: string;
+  source: string;
+  target: string;
+  relation: "supports" | "challenges" | "elaborates" | string;
+  confidence: number;
+}
+
+export interface ArgumentGraph {
+  nodes: ArgumentGraphNode[];
+  edges: ArgumentGraphEdge[];
+}
+
 export interface ArgumentExtractResponse {
   original_text: string;
   components: ArgumentComponent[];
   relations: ArgumentRelation[];
   summary: ArgumentExtractSummary;
+  graph: ArgumentGraph;
   model_version: string;
   disclaimer: string;
+}
+
+export type FallacyLabel =
+  | "Ad Hominem"
+  | "False Dilemma"
+  | "Straw Man"
+  | "Uncertain"
+  | "No Fallacy";
+
+export interface FallacyDetection {
+  id: string;
+  text: string;
+  start: number;
+  end: number;
+  label: FallacyLabel | string;
+  confidence: number;
+  abstained: boolean;
+  granularity: "sentence" | "argument" | string;
+  surrounding_context?: string | null;
+  explanation: string;
+  probabilities: Record<string, number>;
+}
+
+export interface FallacySummary {
+  total_units: number;
+  ad_hominem: number;
+  false_dilemma: number;
+  straw_man: number;
+  uncertain: number;
+  no_fallacy: number;
+}
+
+export interface FallacyDetectResponse {
+  original_text: string;
+  detections: FallacyDetection[];
+  summary: FallacySummary;
+  model_version: string;
+  supported_labels: string[];
+  disclaimer: string;
+}
+
+export interface HistorySaveRequest {
+  title?: string;
+  original_text: string;
+  input_type: "pasted" | "file";
+  filename?: string | null;
+  analysis: AnalyzeResponse;
+  neutral_rewrite?: RewriteResponse | null;
+  arguments?: ArgumentExtractResponse | null;
+  fallacies?: FallacyDetectResponse | null;
+}
+
+export interface HistorySummaryItem {
+  id: string;
+  title: string;
+  input_type: string;
+  filename?: string | null;
+  created_at: string;
+  model_version: string;
+  span_count: number;
+  has_rewrite: boolean;
+  has_arguments: boolean;
+  has_fallacies: boolean;
+  preview_text: string;
+}
+
+export interface HistoryListResponse {
+  items: HistorySummaryItem[];
+  storage_mode: string;
+}
+
+export interface HistoryRecordResponse {
+  id: string;
+  title: string;
+  input_type: string;
+  filename?: string | null;
+  created_at: string;
+  original_text: string;
+  analysis: AnalyzeResponse;
+  neutral_rewrite?: RewriteResponse | null;
+  arguments?: ArgumentExtractResponse | null;
+  fallacies?: FallacyDetectResponse | null;
+}
+
+export interface HistoryDeleteResponse {
+  deleted: boolean;
+  id: string;
 }

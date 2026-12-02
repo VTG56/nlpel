@@ -11,8 +11,15 @@ class Settings(BaseSettings):
     technique_label_map_path: str = "../ml/processed/techniques_final/label_map.json"
     argument_model_path: str = "../ml/models/electra-argument-extractor/best"
     stance_model_path: str = "../ml/models/electra-stance-classifier/best"
+    fallacy_model_path: str = "../ml/models/tfidf-fallacy-classifier/best"
     inference_device: str = "cpu"
     detection_threshold: float = 0.40
+
+    firebase_project_id: str = "rhetoriclens-local"
+    firebase_credentials_path: str = ""
+    firestore_emulator_host: str = "127.0.0.1:8085"
+    firestore_collection: str = "analyses"
+    session_secret: str = ""
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

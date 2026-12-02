@@ -36,7 +36,7 @@ Original Text:
 """
 
         model = genai.GenerativeModel(self.model_name)
-        response = model.generate_content(prompt)
+        response = model.generate_content(prompt, request_options={"timeout": 30})
 
         if not response.text:
             raise ValueError("Empty response received from Gemini API.")

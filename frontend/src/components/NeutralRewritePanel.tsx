@@ -1,19 +1,34 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Copy, Check, Sparkles, Loader2, Lock } from 'lucide-react';
-import { DetectedSpan } from "../types";
+import { DetectedSpan, RewriteResponse } from "../types";
 import { rewriteText } from '../services/api';
 
 interface NeutralRewritePanelProps {
   originalText: string;
   detections: DetectedSpan[];
+  initialRewrite?: RewriteResponse | null;
+  onRewriteLoaded?: (rewrite: RewriteResponse) => void;
 }
 
-export const NeutralRewritePanel: React.FC<NeutralRewritePanelProps> = ({ originalText, detections }) => {
-  const [rewrittenText, setRewrittenText] = useState<string | null>(null);
+export const NeutralRewritePanel: React.FC<NeutralRewritePanelProps> = ({
+  originalText,
+  detections,
+  initialRewrite = null,
+  onRewriteLoaded,
+}) => {
+  const [rewrittenText, setRewrittenText] = useState<string | null>(
+    initialRewrite?.rewritten_text ?? null
+  );
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const [provider, setProvider] = useState<string | null>(null);
+  const [provider, setProvider] = useState<string | null>(initialRewrite?.provider ?? null);
+
+  useEffect(() => {
+    setRewrittenText(initialRewrite?.rewritten_text ?? null);
+    setProvider(initialRewrite?.provider ?? null);
+    setError(null);
+  }, [initialRewrite, originalText]);
 
   const handleGenerateRewrite = async () => {
     setIsLoading(true);
@@ -22,6 +37,7 @@ export const NeutralRewritePanel: React.FC<NeutralRewritePanelProps> = ({ origin
       const res = await rewriteText(originalText, detections);
       setRewrittenText(res.rewritten_text);
       setProvider(res.provider);
+      onRewriteLoaded?.(res);
     } catch (err: any) {
       setError(err.message || "Failed to generate neutral rewrite.");
     } finally {

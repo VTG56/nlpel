@@ -79,7 +79,8 @@ class MockDetectionProvider(DetectionProvider):
                         start=start,
                         end=end,
                         technique=technique,
-                        confidence=confidence,
+                        detection_confidence=confidence,
+                        technique_confidence=confidence,
                         explanation=explanation
                     )
                 )

@@ -10,6 +10,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { extractArguments } from "../services/api";
+import { ArgumentGraphView } from "./ArgumentGraphView";
 import {
   ArgumentComponent,
   ArgumentExtractResponse,
@@ -18,6 +19,8 @@ import {
 
 interface ClaimEvidencePanelProps {
   originalText: string;
+  initialData?: ArgumentExtractResponse | null;
+  onDataLoaded?: (data: ArgumentExtractResponse) => void;
 }
 
 const ROLE_STYLES: Record<
@@ -69,8 +72,10 @@ const ROLE_STYLES: Record<
 
 export const ClaimEvidencePanel: React.FC<ClaimEvidencePanelProps> = ({
   originalText,
+  initialData = null,
+  onDataLoaded,
 }) => {
-  const [data, setData] = useState<ArgumentExtractResponse | null>(null);
+  const [data, setData] = useState<ArgumentExtractResponse | null>(initialData);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -82,9 +87,8 @@ export const ClaimEvidencePanel: React.FC<ClaimEvidencePanelProps> = ({
     try {
       const res = await extractArguments(originalText);
       setData(res);
-      if (res.components.length > 0) {
-        setSelectedId(res.components[0].id);
-      }
+      setSelectedId(null);
+      onDataLoaded?.(res);
     } catch (err: any) {
       setError(err.message || "Failed to extract claims and evidence.");
     } finally {
@@ -93,10 +97,17 @@ export const ClaimEvidencePanel: React.FC<ClaimEvidencePanelProps> = ({
   };
 
   useEffect(() => {
+    if (initialData && initialData.original_text === originalText) {
+      setData(initialData);
+      setSelectedId(null);
+      setError(null);
+      setIsLoading(false);
+      return;
+    }
     setData(null);
     setSelectedId(null);
     runExtraction();
-  }, [originalText]);
+  }, [originalText, initialData]);
 
   if (isLoading) {
     return (
@@ -248,6 +259,14 @@ export const ClaimEvidencePanel: React.FC<ClaimEvidencePanelProps> = ({
           );
         })}
       </div>
+
+      {/* Interactive Argument Graph */}
+      <ArgumentGraphView
+        graph={data.graph}
+        originalText={originalText}
+        selectedId={selectedId}
+        onSelectNode={(id) => setSelectedId(id)}
+      />
 
       {/* Annotated Passage */}
       <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 max-h-[260px] overflow-y-auto">

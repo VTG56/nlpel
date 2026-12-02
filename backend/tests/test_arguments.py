@@ -46,3 +46,13 @@ def test_arguments_extract_structure_and_offsets():
         assert rel["target_id"] in comp_ids
         assert rel["relation"] in {"supports", "challenges", "elaborates"}
         assert 0.0 <= rel["confidence"] <= 1.0
+
+    assert "graph" in data
+    graph_nodes = data["graph"]["nodes"]
+    graph_edges = data["graph"]["edges"]
+    assert {n["id"] for n in graph_nodes} == comp_ids
+    assert len(graph_edges) == len(data["relations"])
+    for edge in graph_edges:
+        assert edge["source"] in comp_ids
+        assert edge["target"] in comp_ids
+        assert edge["relation"] in {"supports", "challenges", "elaborates"}

@@ -1,12 +1,18 @@
 import React from 'react';
-import { ShieldAlert, Cpu, Sparkles, FileText } from 'lucide-react';
+import { ShieldAlert, Cpu, History } from 'lucide-react';
 
 interface HeaderProps {
   isMock: boolean;
   backendHealthy: boolean | null;
+  historyCount?: number;
+  onShowHistory?: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ isMock, backendHealthy }) => {
+export const Header: React.FC<HeaderProps> = ({
+  backendHealthy,
+  historyCount = 0,
+  onShowHistory,
+}) => {
   return (
     <header className="border-b border-slate-800 bg-slate-900/60 backdrop-blur sticky top-0 z-30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -28,6 +34,17 @@ export const Header: React.FC<HeaderProps> = ({ isMock, backendHealthy }) => {
         </div>
 
         <div className="flex items-center space-x-3">
+          {onShowHistory && (
+            <button
+              type="button"
+              onClick={onShowHistory}
+              className="flex items-center space-x-1.5 text-xs px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700/60 text-slate-200 transition-colors"
+            >
+              <History className="w-3.5 h-3.5 text-indigo-400" />
+              <span>History ({historyCount})</span>
+            </button>
+          )}
+
           {/* Backend Status indicator */}
           <div className="hidden md:flex items-center space-x-2 text-xs px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/60">
             <span className={`w-2 h-2 rounded-full ${backendHealthy ? 'bg-emerald-400 animate-pulse' : backendHealthy === false ? 'bg-rose-500' : 'bg-amber-400'}`} />

@@ -3,6 +3,7 @@ from fastapi import APIRouter, HTTPException
 from app.config import get_settings
 from app.schemas import ArgumentExtractRequest, ArgumentExtractResponse
 from app.services.arguments.extractor import ArgumentExtractor
+from app.services.arguments.graph import build_argument_graph
 
 router = APIRouter()
 settings = get_settings()
@@ -41,4 +42,5 @@ async def extract_arguments(request: ArgumentExtractRequest):
         )
 
     result = extractor.extract(request.text)
-    return ArgumentExtractResponse(**result)
+    graph = build_argument_graph(result["components"], result["relations"])
+    return ArgumentExtractResponse(**result, graph=graph)
