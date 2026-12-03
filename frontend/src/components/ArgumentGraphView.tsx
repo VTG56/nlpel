@@ -56,49 +56,49 @@ const NODE_ROLE_STYLES: Record<
 > = {
   main_claim: {
     label: "Main Claim",
-    card: "bg-indigo-950/95 border-indigo-400 text-indigo-100",
-    badge: "bg-indigo-500/20 text-indigo-200 border-indigo-400/40",
-    dot: "bg-indigo-400",
+    card: "bg-white border-[#1E3A5F] text-[#18181B]",
+    badge: "bg-[#EEF3F8] text-[#1E3A5F] border-[#C8D5E3]",
+    dot: "bg-[#1E3A5F]",
   },
   claim: {
     label: "Claim",
-    card: "bg-sky-950/95 border-sky-400 text-sky-100",
-    badge: "bg-sky-500/20 text-sky-200 border-sky-400/40",
-    dot: "bg-sky-400",
+    card: "bg-white border-sky-700 text-[#18181B]",
+    badge: "bg-sky-50 text-sky-900 border-sky-300",
+    dot: "bg-sky-700",
   },
   evidence: {
     label: "Evidence",
-    card: "bg-emerald-950/95 border-emerald-400 text-emerald-100",
-    badge: "bg-emerald-500/20 text-emerald-200 border-emerald-400/40",
-    dot: "bg-emerald-400",
+    card: "bg-white border-emerald-700 text-[#18181B]",
+    badge: "bg-emerald-50 text-emerald-900 border-emerald-300",
+    dot: "bg-emerald-700",
   },
   supporting_statement: {
     label: "Supporting",
-    card: "bg-teal-950/95 border-teal-400 text-teal-100",
-    badge: "bg-teal-500/20 text-teal-200 border-teal-400/40",
-    dot: "bg-teal-400",
+    card: "bg-white border-teal-700 text-[#18181B]",
+    badge: "bg-teal-50 text-teal-900 border-teal-300",
+    dot: "bg-teal-700",
   },
   counterargument: {
     label: "Counterargument",
-    card: "bg-rose-950/95 border-rose-400 text-rose-100",
-    badge: "bg-rose-500/20 text-rose-200 border-rose-400/40",
-    dot: "bg-rose-400",
+    card: "bg-white border-rose-700 text-[#18181B]",
+    badge: "bg-rose-50 text-rose-900 border-rose-300",
+    dot: "bg-rose-700",
   },
   unsupported_assertion: {
     label: "Unsupported",
-    card: "bg-amber-950/95 border-amber-400 text-amber-100",
-    badge: "bg-amber-500/20 text-amber-200 border-amber-400/40",
-    dot: "bg-amber-400",
+    card: "bg-white border-amber-700 text-[#18181B]",
+    badge: "bg-amber-50 text-amber-900 border-amber-300",
+    dot: "bg-amber-700",
   },
 };
 
 const EDGE_COLORS: Record<string, string> = {
-  supports: "#34d399",
-  challenges: "#fb7185",
-  elaborates: "#818cf8",
+  supports: "#047857",
+  challenges: "#BE123C",
+  elaborates: "#1E3A5F",
 };
 
-const HANDLE_CLASS = "!w-2 !h-2 !bg-slate-200 !border-slate-900 !opacity-80";
+const HANDLE_CLASS = "!w-2 !h-2 !bg-[#1E3A5F] !border-white";
 
 const ArgumentCustomNode: React.FC<NodeProps<Node<ArgumentNodeData>>> = ({ data }) => {
   const { node, isSelected, isNeighbor, isDimmed } = data;
@@ -113,16 +113,16 @@ const ArgumentCustomNode: React.FC<NodeProps<Node<ArgumentNodeData>>> = ({ data 
       data-selected={isSelected ? "true" : "false"}
       data-dimmed={isDimmed ? "true" : "false"}
       style={{ width: CARD_WIDTH }}
-      className={`rounded-xl border-2 px-3 py-2.5 shadow-lg cursor-pointer transition-all duration-150 ${
+      className={`rounded-md border-2 px-3 py-2.5 shadow-sm cursor-pointer ${
         style.card
       } ${
         isSelected
-          ? "ring-2 ring-white shadow-indigo-500/40 scale-[1.03] opacity-100"
+          ? "ring-2 ring-[#1E3A5F] shadow-md opacity-100"
           : isNeighbor
-          ? "ring-1 ring-slate-200/60 opacity-100"
+          ? "ring-1 ring-[#78716C] opacity-100"
           : isDimmed
-          ? "opacity-25 saturate-50"
-          : "opacity-100 hover:brightness-110"
+          ? "opacity-25"
+          : "opacity-100 hover:bg-[#FAF8F4]"
       }`}
     >
       <Handle id="target-top" type="target" position={Position.Top} className={HANDLE_CLASS} />
@@ -136,15 +136,15 @@ const ArgumentCustomNode: React.FC<NodeProps<Node<ArgumentNodeData>>> = ({ data 
 
       <div className="flex items-center justify-between gap-1.5 mb-1.5">
         <span
-          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border whitespace-nowrap ${style.badge}`}
+          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold border whitespace-nowrap ${style.badge}`}
         >
-          <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${style.dot}`} />
+          <span className={`w-1.5 h-1.5 rounded-sm flex-shrink-0 ${style.dot}`} />
           <span>{style.label}</span>
         </span>
-        <span className="text-[10px] font-mono opacity-80 flex-shrink-0">{node.id}</span>
+        <span className="text-[10px] font-mono text-[#57534E] flex-shrink-0">{node.id}</span>
       </div>
 
-      <p className="text-[11px] leading-snug text-slate-100/95 line-clamp-3">
+      <p className="font-serif text-[12px] leading-snug text-[#18181B] line-clamp-3">
         "{preview}"
       </p>
     </div>
@@ -215,7 +215,7 @@ export const ArgumentGraphView: React.FC<ArgumentGraphViewProps> = ({
   const initialEdges = useMemo<Edge[]>(
     () =>
       graph.edges.map((edge) => {
-        const color = EDGE_COLORS[edge.relation] ?? "#94a3b8";
+        const color = EDGE_COLORS[edge.relation] ?? "#57534E";
         const isConnected = hasSelection && connectedEdgeIds.has(edge.id);
         const isDimmed = hasSelection && !isConnected;
         const { sourceHandle, targetHandle } =
@@ -231,28 +231,28 @@ export const ArgumentGraphView: React.FC<ArgumentGraphViewProps> = ({
           label: edge.relation,
           type: "smoothstep",
           pathOptions: { borderRadius: 16, offset: 24 },
-          animated: edge.relation === "challenges" && !isDimmed,
+          animated: false,
           zIndex: isConnected ? 25 : 5,
           style: {
             stroke: color,
-            strokeWidth: isConnected ? 2.8 : 2,
-            opacity: isDimmed ? 0.16 : 1,
+            strokeWidth: isConnected ? 2.6 : 1.8,
+            opacity: isDimmed ? 0.18 : 1,
           },
           labelStyle: {
-            fill: "#f8fafc",
+            fill: "#18181B",
             fontSize: 11,
             fontWeight: 600,
-            opacity: isDimmed ? 0.2 : 1,
+            opacity: isDimmed ? 0.25 : 1,
           },
           labelBgStyle: {
-            fill: "#0f172a",
-            fillOpacity: isDimmed ? 0.25 : 0.94,
+            fill: "#FFFFFF",
+            fillOpacity: isDimmed ? 0.35 : 0.96,
             stroke: color,
             strokeWidth: isConnected ? 1.5 : 1,
-            strokeOpacity: isDimmed ? 0.2 : 1,
+            strokeOpacity: isDimmed ? 0.25 : 1,
           },
           labelBgPadding: [6, 3] as [number, number],
-          labelBgBorderRadius: 6,
+          labelBgBorderRadius: 4,
           markerEnd: {
             type: MarkerType.ArrowClosed,
             color,
@@ -261,7 +261,7 @@ export const ArgumentGraphView: React.FC<ArgumentGraphViewProps> = ({
           },
         };
       }),
-    [connectedEdgeIds, graph.edges, hasSelection, layout.positions]
+    [connectedEdgeIds, graph.edges, hasSelection, layout.edgeHandles, layout.positions]
   );
 
   const [nodes, setNodes, onNodesChange] = useNodesState<Node<ArgumentNodeData>>(initialNodes);
@@ -281,7 +281,7 @@ export const ArgumentGraphView: React.FC<ArgumentGraphViewProps> = ({
   }, [graph.nodes.length, layout.bounds.maxX, layout.bounds.minX]);
 
   const focusMainClaim = useCallback(
-    (duration = 250) => {
+    (duration = 0) => {
       const instance = rfInstanceRef.current;
       if (!instance) return;
 
@@ -306,7 +306,7 @@ export const ArgumentGraphView: React.FC<ArgumentGraphViewProps> = ({
   );
 
   const handleFitView = useCallback(() => {
-    rfInstanceRef.current?.fitView({ padding: 0.16, duration: 250 });
+    rfInstanceRef.current?.fitView({ padding: 0.16, duration: 0 });
   }, []);
 
   useEffect(() => {
@@ -372,7 +372,7 @@ export const ArgumentGraphView: React.FC<ArgumentGraphViewProps> = ({
 
   if (!graph || graph.nodes.length === 0) {
     return (
-      <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400">
+      <div className="p-4 rounded-md bg-[#FAF8F4] border border-[#E4DFD5] text-xs text-[#57534E]">
         No argument components or relations were detected to build an argument graph.
       </div>
     );
@@ -395,69 +395,69 @@ export const ArgumentGraphView: React.FC<ArgumentGraphViewProps> = ({
       ref={containerRef}
       className={
         isFullscreen
-          ? "flex flex-col h-screen w-screen bg-slate-950 overflow-hidden"
-          : "rounded-xl bg-slate-900/80 border border-slate-800 overflow-hidden"
+          ? "flex flex-col h-screen w-screen bg-[#FAF8F4] overflow-hidden"
+          : "rounded-md bg-white border border-[#D6CFC2] overflow-hidden"
       }
     >
-      <div className="px-3.5 py-2.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 flex-shrink-0">
-        <div className="flex items-center space-x-2 text-xs font-semibold text-slate-200">
-          <GitBranch className="w-3.5 h-3.5 text-indigo-400" />
+      <div className="px-4 py-2.5 border-b border-[#E4DFD5] flex flex-wrap items-center justify-between gap-2 bg-[#FAF8F4] flex-shrink-0">
+        <div className="flex items-center space-x-2 text-xs font-semibold text-[#18181B]">
+          <GitBranch className="w-3.5 h-3.5 text-[#1E3A5F]" />
           <span>Argument Graph</span>
-          <span className="text-[11px] font-normal text-slate-400">
+          <span className="text-[11px] font-normal text-[#57534E]">
             ({graph.nodes.length} nodes, {graph.edges.length} edges)
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex flex-wrap items-center gap-2 text-[10px] text-slate-300 mr-1">
+          <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-[#57534E] mr-2">
             <span className="inline-flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-indigo-400" />
+              <span className="w-2 h-2 rounded-sm bg-[#1E3A5F]" />
               Main Claim / Claim
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span className="w-2 h-2 rounded-sm bg-emerald-700" />
               Evidence
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-rose-400" />
+              <span className="w-2 h-2 rounded-sm bg-rose-700" />
               Counterargument
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-amber-400" />
+              <span className="w-2 h-2 rounded-sm bg-amber-700" />
               Unsupported
             </span>
           </div>
 
           <button
             type="button"
-            onClick={() => focusMainClaim(250)}
-            className="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[10px] font-medium inline-flex items-center gap-1"
+            onClick={() => focusMainClaim(0)}
+            className="px-2.5 py-1 rounded border border-[#D6CFC2] bg-white hover:bg-[#F3EFE7] text-[#18181B] text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer"
             title="Center on Main Claim"
           >
-            <Focus className="w-3 h-3 text-indigo-400" />
+            <Focus className="w-3 h-3 text-[#1E3A5F]" />
             <span>Main Claim</span>
           </button>
 
           <button
             type="button"
             onClick={handleFitView}
-            className="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[10px] font-medium inline-flex items-center gap-1"
+            className="px-2.5 py-1 rounded border border-[#D6CFC2] bg-white hover:bg-[#F3EFE7] text-[#18181B] text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer"
             title="Fit Entire Graph"
           >
-            <Maximize2 className="w-3 h-3 text-sky-400" />
+            <Maximize2 className="w-3 h-3 text-[#1E3A5F]" />
             <span>Fit View</span>
           </button>
 
           <button
             type="button"
             onClick={handleToggleFullscreen}
-            className="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[10px] font-medium inline-flex items-center gap-1"
+            className="px-2.5 py-1 rounded border border-[#D6CFC2] bg-white hover:bg-[#F3EFE7] text-[#18181B] text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer"
             title={isFullscreen ? "Exit Full Screen" : "Full Screen"}
           >
             {isFullscreen ? (
-              <Minimize2 className="w-3 h-3 text-amber-400" />
+              <Minimize2 className="w-3 h-3 text-[#1E3A5F]" />
             ) : (
-              <Expand className="w-3 h-3 text-emerald-400" />
+              <Expand className="w-3 h-3 text-[#1E3A5F]" />
             )}
             <span>{isFullscreen ? "Exit Full Screen" : "Full Screen"}</span>
           </button>
@@ -465,12 +465,15 @@ export const ArgumentGraphView: React.FC<ArgumentGraphViewProps> = ({
       </div>
 
       {fullscreenError && (
-        <div className="px-3.5 py-2 border-b border-amber-500/30 bg-amber-500/10 text-amber-200 text-[11px] flex items-center justify-between gap-2 flex-shrink-0">
+        <div
+          role="alert"
+          className="px-4 py-2 border-b border-amber-300 bg-amber-50 text-amber-950 text-[11px] flex items-center justify-between gap-2 flex-shrink-0"
+        >
           <span>{fullscreenError}</span>
           <button
             type="button"
             onClick={() => setFullscreenError(null)}
-            className="text-amber-300 hover:text-amber-100"
+            className="text-amber-800 hover:text-amber-950 cursor-pointer"
             aria-label="Dismiss full screen message"
           >
             <X className="w-3.5 h-3.5" />
@@ -479,7 +482,7 @@ export const ArgumentGraphView: React.FC<ArgumentGraphViewProps> = ({
       )}
 
       <div
-        className={isFullscreen ? "flex-1 min-h-0 w-full bg-slate-950" : "h-[460px] w-full bg-slate-950"}
+        className={isFullscreen ? "flex-1 min-h-0 w-full bg-[#FAF8F4]" : "h-[480px] w-full bg-[#FAF8F4]"}
         data-testid="argument-graph-canvas"
       >
         <ReactFlow
@@ -504,16 +507,16 @@ export const ArgumentGraphView: React.FC<ArgumentGraphViewProps> = ({
           zoomOnScroll
           proOptions={{ hideAttribution: true }}
         >
-          <Background color="#334155" gap={18} />
+          <Background color="#D6CFC2" gap={20} />
           <Controls
             showInteractive={false}
-            className="!bg-slate-900 !border-slate-700 !text-slate-200 [&>button]:!bg-slate-900 [&>button]:!border-slate-700 [&>button]:!text-slate-200 [&>button:hover]:!bg-slate-800"
+            className="!bg-white !border-[#D6CFC2] !text-[#18181B] [&>button]:!bg-white [&>button]:!border-[#E4DFD5] [&>button]:!text-[#18181B] [&>button:hover]:!bg-[#F3EFE7]"
           />
         </ReactFlow>
       </div>
 
       <div
-        className={`px-3.5 py-2.5 border-t border-slate-800 bg-slate-950/90 text-xs flex-shrink-0 ${
+        className={`px-4 py-3 border-t border-[#E4DFD5] bg-white text-xs flex-shrink-0 ${
           isFullscreen ? "max-h-36 overflow-y-auto" : ""
         }`}
         data-testid="selected-graph-node-detail"
@@ -525,29 +528,29 @@ export const ArgumentGraphView: React.FC<ArgumentGraphViewProps> = ({
                 <span
                   className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[10px] font-semibold ${selectedStyle.badge}`}
                 >
-                  <span className={`w-1.5 h-1.5 rounded-full ${selectedStyle.dot}`} />
+                  <span className={`w-1.5 h-1.5 rounded-sm ${selectedStyle.dot}`} />
                   <span>{selectedStyle.label}</span>
                 </span>
-                <span className="font-mono text-[11px] text-slate-400">
+                <span className="font-mono text-[11px] text-[#57534E]">
                   {selectedNode.id} [{selectedNode.start}:{selectedNode.end}]
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => onSelectNode(null)}
-                className="text-[11px] text-slate-400 hover:text-slate-200 inline-flex items-center gap-1"
+                className="text-[11px] text-[#57534E] hover:text-[#18181B] inline-flex items-center gap-1 cursor-pointer"
               >
                 <X className="w-3 h-3" />
                 <span>Clear focus</span>
               </button>
             </div>
-            <p className="text-slate-100 leading-relaxed" data-testid="selected-node-exact-text">
+            <p className="font-serif text-sm text-[#18181B] leading-relaxed" data-testid="selected-node-exact-text">
               "{exactWording}"
             </p>
           </div>
         ) : (
-          <div className="flex items-center space-x-2 text-slate-400">
-            <MousePointerClick className="w-3.5 h-3.5 text-indigo-400" />
+          <div className="flex items-center space-x-2 text-[#57534E]">
+            <MousePointerClick className="w-3.5 h-3.5 text-[#1E3A5F]" />
             <span>
               Click any node to highlight its branch and view its exact wording from the source text.
             </span>

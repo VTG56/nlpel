@@ -81,7 +81,8 @@ class MockDetectionProvider(DetectionProvider):
                         technique=technique,
                         detection_confidence=confidence,
                         technique_confidence=confidence,
-                        explanation=explanation
+                        explanation=explanation,
+                        explanation_provider="Local fallback",
                     )
                 )
 

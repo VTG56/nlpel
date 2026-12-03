@@ -6,6 +6,7 @@ export interface DetectedSpan {
   detection_confidence: number;
   technique_confidence: number;
   explanation: string;
+  explanation_provider?: string | null;
 }
 
 export interface AnalyzeResponse {
@@ -13,6 +14,7 @@ export interface AnalyzeResponse {
   detections: DetectedSpan[];
   is_mock: boolean;
   model_version: string;
+  explanation_provider?: string | null;
 }
 
 export interface ExtractResponse {

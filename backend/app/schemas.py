@@ -23,6 +23,7 @@ class DetectedSpan(BaseModel):
     detection_confidence: float = Field(ge=0.0, le=1.0)
     technique_confidence: float = Field(ge=0.0, le=1.0)
     explanation: str
+    explanation_provider: Optional[str] = None
 
 class AnalyzeRequest(BaseModel):
     text: str
@@ -32,6 +33,7 @@ class AnalyzeResponse(BaseModel):
     detections: List[DetectedSpan]
     is_mock: bool
     model_version: str
+    explanation_provider: Optional[str] = None
 
 class RewriteRequest(BaseModel):
     text: str

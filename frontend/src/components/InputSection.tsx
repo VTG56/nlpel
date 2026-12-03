@@ -1,6 +1,5 @@
-
-import React from "react";
-import { FileText, Upload, Trash2 } from "lucide-react";
+import React, { useRef } from "react";
+import { FileText, Loader2, Trash2, Upload } from "lucide-react";
 
 interface InputSectionProps {
   text: string;
@@ -21,60 +20,96 @@ export const InputSection: React.FC<InputSectionProps> = ({
   fileName,
   onClear,
 }) => {
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
   return (
-    <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-xl mb-8">
-      <div className="flex flex-col md:flex-row gap-6">
-        <div className="flex-1">
-          <div className="flex justify-between items-center mb-2">
-            <label className="text-sm font-medium text-gray-300 flex items-center gap-2">
-              <FileText className="w-4 h-4 text-blue-400" />
-              Article Text
-            </label>
-            {text && (
-              <button
-                onClick={onClear}
-                className="text-xs text-gray-400 hover:text-red-400 flex items-center gap-1 transition-colors"
-              >
-                <Trash2 className="w-3 h-3" /> Clear
-              </button>
-            )}
-          </div>
-          <textarea
-            value={text}
-            onChange={(e) => onTextChange(e.target.value)}
-            placeholder="Paste news article, editorial, or persuasive text here..."
-            className="w-full h-48 bg-gray-950 border border-gray-800 rounded-xl p-4 text-gray-100 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm resize-y"
-          />
-        </div>
-        <div className="w-full md:w-80 flex flex-col justify-between">
-          <div>
-            <label className="text-sm font-medium text-gray-300 block mb-2 flex items-center gap-2">
-              <Upload className="w-4 h-4 text-blue-400" />
-              Upload Document (.pdf, .docx, .txt)
-            </label>
-            <label className="border-2 border-dashed border-gray-800 hover:border-blue-500/50 rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer bg-gray-950/50 transition-colors h-36">
-              <Upload className="w-8 h-8 text-gray-500 mb-2" />
-              <span className="text-xs text-gray-300 text-center font-medium">
-                {fileName ? fileName : "Click to upload file"}
-              </span>
-              <span className="text-[10px] text-gray-500 mt-1">PDF, DOCX, TXT</span>
-              <input
-                type="file"
-                accept=".pdf,.docx,.txt"
-                onChange={onFileSelect}
-                className="hidden"
-              />
-            </label>
-          </div>
-          <button
-            onClick={onAnalyze}
-            disabled={isLoading || !text.trim()}
-            className="w-full mt-4 py-3 bg-blue-600 hover:bg-blue-500 disabled:bg-gray-800 disabled:text-gray-600 font-semibold text-white rounded-xl transition-all shadow-lg shadow-blue-600/20 cursor-pointer disabled:cursor-not-allowed"
+    <section
+      aria-label="Article Input"
+      className="bg-white border border-[#E4DFD5] rounded-lg p-5 sm:p-6"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div className="flex items-center gap-2">
+          <label
+            htmlFor="article-text-input"
+            className="text-sm font-semibold text-[#18181B]"
           >
-            {isLoading ? "Analyzing..." : "Analyze Rhetoric"}
+            Source Text
+          </label>
+          {fileName && (
+            <span className="text-xs px-2 py-0.5 rounded border border-[#D6CFC2] bg-[#F3EFE7] text-[#18181B] font-mono">
+              {fileName}
+            </span>
+          )}
+        </div>
+
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => textareaRef.current?.focus()}
+            className="text-xs font-medium text-[#1E3A5F] hover:underline inline-flex items-center gap-1 cursor-pointer"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>Paste Text</span>
           </button>
+
+          {(text || fileName) && (
+            <button
+              type="button"
+              onClick={onClear}
+              className="text-xs text-[#57534E] hover:text-rose-700 inline-flex items-center gap-1 cursor-pointer"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Clear</span>
+            </button>
+          )}
         </div>
       </div>
-    </div>
+
+      <textarea
+        id="article-text-input"
+        ref={textareaRef}
+        value={text}
+        onChange={(e) => onTextChange(e.target.value)}
+        placeholder="Paste an article, editorial, speech, or argument here..."
+        className="w-full min-h-[260px] bg-[#FAF8F4] border border-[#D6CFC2] rounded-md p-4 font-serif text-[16px] leading-relaxed text-[#18181B] placeholder-[#8C857B] focus:outline-none focus:border-[#1E3A5F] resize-y"
+      />
+
+      <div className="mt-4 pt-4 border-t border-[#EAE5DC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".pdf,.docx,.txt"
+            onChange={onFileSelect}
+            className="hidden"
+            aria-label="Upload PDF, DOCX, or TXT document"
+          />
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={isLoading}
+            className="px-3.5 py-2 rounded-md border border-[#D6CFC2] bg-[#FAF8F4] hover:bg-[#F3EFE7] disabled:opacity-50 text-xs font-medium text-[#18181B] inline-flex items-center gap-2 cursor-pointer"
+          >
+            <Upload className="w-3.5 h-3.5 text-[#1E3A5F]" />
+            <span>Upload Document (.pdf, .docx, .txt)</span>
+          </button>
+
+          <span className="text-xs text-[#57534E] font-mono">
+            {text.length.toLocaleString()} chars
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={onAnalyze}
+          disabled={isLoading || !text.trim()}
+          className="px-6 py-2.5 rounded-md bg-[#1E3A5F] hover:bg-[#162C49] disabled:bg-[#E4DFD5] disabled:text-[#8C857B] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed"
+        >
+          {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
+          <span>{isLoading ? "Analyzing..." : "Analyze"}</span>
+        </button>
+      </div>
+    </section>
   );
 };

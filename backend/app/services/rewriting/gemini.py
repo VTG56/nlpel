@@ -1,21 +1,25 @@
-import google.generativeai as genai
+"""Neutral rewriting provider using Gemini primary and Groq fallback."""
+
+import asyncio
 from typing import List
+
 from app.schemas import DetectedSpan
+from app.services.llm.fallback import LLMGenerationResult, get_llm_manager
 from app.services.rewriting.base import RewriteProvider
 
-class GeminiRewriteProvider(RewriteProvider):
-    """LLM rewriting provider using Google Gemini API with robust neutrality and fact-preservation rules."""
 
-    def __init__(self, api_key: str):
-        genai.configure(api_key=api_key)
-        self.model_name = "gemini-3.6-flash"
+class GeminiRewriteProvider(RewriteProvider):
+    """LLM rewriting provider with factual preservation rules and Gemini -> Groq fallback."""
+
+    def __init__(self, api_key: str = ""):
+        self._last_provider = "Gemini"
 
     @property
     def provider_name(self) -> str:
-        return "gemini-3.6-flash"
+        return self._last_provider
 
-    async def rewrite(self, text: str, detections: List[DetectedSpan]) -> str:
-        prompt = f"""You are an expert neutral editor and rhetorician.
+    def _build_prompt(self, text: str, detections: List[DetectedSpan]) -> str:
+        return f"""You are an expert neutral editor and rhetorician.
 Your task is to neutralize emotionally loaded, inflammatory, or propagandistic phrasing in the provided article while rigorously preserving its core informational value and meaning.
 
 Rewriting Guidelines:
@@ -35,10 +39,17 @@ Original Text:
 {text}
 """
 
-        model = genai.GenerativeModel(self.model_name)
-        response = model.generate_content(prompt, request_options={"timeout": 30})
+    async def rewrite_with_metadata(
+        self, text: str, detections: List[DetectedSpan]
+    ) -> LLMGenerationResult:
+        prompt = self._build_prompt(text, detections)
+        manager = get_llm_manager()
+        result = await asyncio.to_thread(
+            manager.generate_with_fallback, prompt, "neutral_rewrite"
+        )
+        self._last_provider = result.display_label
+        return result
 
-        if not response.text:
-            raise ValueError("Empty response received from Gemini API.")
-
-        return response.text.strip()
+    async def rewrite(self, text: str, detections: List[DetectedSpan]) -> str:
+        result = await self.rewrite_with_metadata(text, detections)
+        return result.text

@@ -34,39 +34,39 @@ const ROLE_STYLES: Record<
 > = {
   main_claim: {
     label: "Main Claim",
-    badge: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
-    highlight: "bg-indigo-500/25 border-b-2 border-indigo-400 text-indigo-100",
-    dot: "bg-indigo-400",
+    badge: "bg-[#EEF3F8] text-[#1E3A5F] border-[#C8D5E3]",
+    highlight: "bg-[#EEF3F8] border-b-2 border-[#1E3A5F] text-[#18181B]",
+    dot: "bg-[#1E3A5F]",
   },
   claim: {
     label: "Claim",
-    badge: "bg-sky-500/15 text-sky-300 border-sky-500/30",
-    highlight: "bg-sky-500/20 border-b-2 border-sky-400 text-sky-100",
-    dot: "bg-sky-400",
+    badge: "bg-sky-50 text-sky-900 border-sky-300",
+    highlight: "bg-sky-50 border-b-2 border-sky-700 text-[#18181B]",
+    dot: "bg-sky-700",
   },
   evidence: {
     label: "Evidence",
-    badge: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-    highlight: "bg-emerald-500/20 border-b-2 border-emerald-400 text-emerald-100",
-    dot: "bg-emerald-400",
+    badge: "bg-emerald-50 text-emerald-900 border-emerald-300",
+    highlight: "bg-emerald-50 border-b-2 border-emerald-700 text-[#18181B]",
+    dot: "bg-emerald-700",
   },
   supporting_statement: {
     label: "Supporting Statement",
-    badge: "bg-teal-500/15 text-teal-300 border-teal-500/30",
-    highlight: "bg-teal-500/20 border-b-2 border-teal-400 text-teal-100",
-    dot: "bg-teal-400",
+    badge: "bg-teal-50 text-teal-900 border-teal-300",
+    highlight: "bg-teal-50 border-b-2 border-teal-700 text-[#18181B]",
+    dot: "bg-teal-700",
   },
   counterargument: {
     label: "Counterargument",
-    badge: "bg-rose-500/15 text-rose-300 border-rose-500/30",
-    highlight: "bg-rose-500/25 border-b-2 border-rose-400 text-rose-100",
-    dot: "bg-rose-400",
+    badge: "bg-rose-50 text-rose-900 border-rose-300",
+    highlight: "bg-rose-50 border-b-2 border-rose-700 text-[#18181B]",
+    dot: "bg-rose-700",
   },
   unsupported_assertion: {
     label: "Unsupported Assertion",
-    badge: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-    highlight: "bg-amber-500/25 border-b-2 border-amber-400 text-amber-100",
-    dot: "bg-amber-400",
+    badge: "bg-amber-50 text-amber-900 border-amber-300",
+    highlight: "bg-amber-50 border-b-2 border-amber-700 text-[#18181B]",
+    dot: "bg-amber-700",
   },
 };
 
@@ -112,12 +112,12 @@ export const ClaimEvidencePanel: React.FC<ClaimEvidencePanelProps> = ({
   if (isLoading) {
     return (
       <div className="py-16 text-center space-y-3">
-        <Loader2 className="w-7 h-7 animate-spin text-indigo-400 mx-auto" />
-        <p className="text-sm text-slate-300 font-medium">
+        <Loader2 className="w-6 h-6 animate-spin text-[#1E3A5F] mx-auto" />
+        <p className="text-sm text-[#18181B] font-medium">
           Extracting claims, supporting evidence, and counterarguments...
         </p>
-        <p className="text-xs text-slate-500">
-          Running argument component & stance classification models
+        <p className="text-xs text-[#57534E]">
+          Running ELECTRA argument &amp; stance inference
         </p>
       </div>
     );
@@ -125,17 +125,21 @@ export const ClaimEvidencePanel: React.FC<ClaimEvidencePanelProps> = ({
 
   if (error) {
     return (
-      <div className="p-5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs space-y-3">
+      <div
+        role="alert"
+        className="p-4 rounded-md bg-rose-50 border border-rose-300 text-rose-950 text-xs space-y-3"
+      >
         <div className="flex items-start space-x-2.5">
-          <ShieldAlert className="w-4 h-4 text-rose-400 flex-shrink-0 mt-0.5" />
+          <ShieldAlert className="w-4 h-4 text-rose-700 flex-shrink-0 mt-0.5" />
           <div>
-            <p className="font-semibold">Claim & Evidence Extraction Error</p>
-            <p className="mt-1 text-rose-200/80">{error}</p>
+            <p className="font-semibold">Claim &amp; Evidence Extraction Error</p>
+            <p className="mt-1 text-rose-900">{error}</p>
           </div>
         </div>
         <button
+          type="button"
           onClick={runExtraction}
-          className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 inline-flex items-center space-x-1.5 border border-slate-700"
+          className="px-3 py-1.5 rounded border border-[#D6CFC2] bg-white hover:bg-[#FAF8F4] text-[#18181B] inline-flex items-center space-x-1.5 cursor-pointer"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>Retry Extraction</span>
@@ -166,7 +170,7 @@ export const ClaimEvidencePanel: React.FC<ClaimEvidencePanelProps> = ({
       }
       if (comp.start > cursor) {
         nodes.push(
-          <span key={`plain-${cursor}-${comp.start}`} className="text-slate-400">
+          <span key={`plain-${cursor}-${comp.start}`} className="text-[#18181B]">
             {originalText.slice(cursor, comp.start)}
           </span>
         );
@@ -179,13 +183,13 @@ export const ClaimEvidencePanel: React.FC<ClaimEvidencePanelProps> = ({
         <mark
           key={comp.id}
           onClick={() => setSelectedId(comp.id)}
-          className={`${style.highlight} px-1 py-0.5 rounded cursor-pointer transition-all ${
-            isSelected ? "ring-2 ring-white/70 shadow-md" : "hover:opacity-90"
+          className={`${style.highlight} px-1 py-0.5 rounded-sm cursor-pointer ${
+            isSelected ? "ring-2 ring-[#1E3A5F]" : "hover:brightness-95"
           }`}
           title={`${style.label} (${Math.round(comp.confidence * 100)}%)`}
         >
           {originalText.slice(comp.start, comp.end)}
-          <span className="ml-1.5 px-1.5 py-0.2 rounded bg-slate-950/90 text-[10px] font-sans uppercase tracking-wide border border-slate-700/80 text-slate-200">
+          <span className="ml-1.5 px-1.5 py-0.5 rounded bg-white text-[10px] font-sans uppercase tracking-wide border border-[#D6CFC2] text-[#18181B] font-semibold">
             {style.label}
           </span>
         </mark>
@@ -196,36 +200,41 @@ export const ClaimEvidencePanel: React.FC<ClaimEvidencePanelProps> = ({
 
     if (cursor < originalText.length) {
       nodes.push(
-        <span key={`plain-${cursor}-end`} className="text-slate-400">
+        <span key={`plain-${cursor}-end`} className="text-[#18181B]">
           {originalText.slice(cursor)}
         </span>
       );
     }
 
-    return <div className="whitespace-pre-wrap text-sm leading-relaxed">{nodes}</div>;
+    return (
+      <div className="whitespace-pre-wrap font-serif text-[16px] leading-[1.8]">
+        {nodes}
+      </div>
+    );
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Disclaimer */}
-      <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-200 flex items-start space-x-2.5">
-        <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
+      <div className="p-3 rounded-md bg-[#EEF3F8] border border-[#C8D5E3] text-xs text-[#1E3A5F] flex items-start space-x-2.5">
+        <Info className="w-4 h-4 text-[#1E3A5F] flex-shrink-0 mt-0.5" />
         <div>
           <span className="font-medium">{data.disclaimer}</span>
-          <span className="ml-2 text-[10px] font-mono text-indigo-300/80">
+          <span className="ml-2 text-[11px] font-mono text-[#57534E]">
             ({data.model_version})
           </span>
         </div>
       </div>
 
-      {/* Summary Badges */}
+      {/* Role Filters */}
       <div className="flex flex-wrap gap-2 text-xs">
         <button
+          type="button"
           onClick={() => setRoleFilter("all")}
-          className={`px-2.5 py-1 rounded-lg border transition-colors ${
+          className={`px-2.5 py-1 rounded border cursor-pointer ${
             roleFilter === "all"
-              ? "bg-indigo-600 text-white border-indigo-500"
-              : "bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700"
+              ? "bg-[#1E3A5F] text-white border-[#1E3A5F]"
+              : "bg-white text-[#18181B] border-[#D6CFC2] hover:bg-[#FAF8F4]"
           }`}
         >
           All ({data.summary.total_components})
@@ -244,14 +253,15 @@ export const ClaimEvidencePanel: React.FC<ClaimEvidencePanelProps> = ({
           return (
             <button
               key={role}
+              type="button"
               onClick={() => setRoleFilter(roleFilter === role ? "all" : role)}
-              className={`px-2.5 py-1 rounded-lg border flex items-center space-x-1.5 transition-all ${
+              className={`px-2.5 py-1 rounded border inline-flex items-center space-x-1.5 cursor-pointer ${
                 roleFilter === role
-                  ? "ring-1 ring-white/60 " + style.badge
-                  : style.badge + " opacity-85 hover:opacity-100"
+                  ? "ring-2 ring-[#1E3A5F] " + style.badge
+                  : style.badge + " hover:brightness-95"
               }`}
             >
-              <span className={`w-1.5 h-1.5 rounded-full ${style.dot}`} />
+              <span className={`w-1.5 h-1.5 rounded-sm ${style.dot}`} />
               <span>
                 {style.label} ({count})
               </span>
@@ -260,7 +270,7 @@ export const ClaimEvidencePanel: React.FC<ClaimEvidencePanelProps> = ({
         })}
       </div>
 
-      {/* Interactive Argument Graph */}
+      {/* Full-Width Interactive Argument Graph */}
       <ArgumentGraphView
         graph={data.graph}
         originalText={originalText}
@@ -268,120 +278,132 @@ export const ClaimEvidencePanel: React.FC<ClaimEvidencePanelProps> = ({
         onSelectNode={(id) => setSelectedId(id)}
       />
 
-      {/* Annotated Passage */}
-      <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 max-h-[260px] overflow-y-auto">
-        {data.components.length > 0 ? (
-          renderHighlightedArticle()
-        ) : (
-          <p className="text-xs text-slate-500">
-            No structured claim or evidence spans were detected in this text.
-          </p>
-        )}
-      </div>
+      {/* Annotated Passage & Component List Side-by-Side on Desktop */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="lg:col-span-6 p-5 rounded-md bg-white border border-[#E4DFD5] max-h-[460px] overflow-y-auto">
+          <h4 className="text-xs font-semibold uppercase tracking-wide text-[#57534E] mb-3 pb-2 border-b border-[#EAE5DC]">
+            Annotated Passage
+          </h4>
+          {data.components.length > 0 ? (
+            renderHighlightedArticle()
+          ) : (
+            <p className="text-xs text-[#57534E]">
+              No structured claim or evidence spans were detected in this text.
+            </p>
+          )}
+        </div>
 
-      {/* Extracted Components & Relations */}
-      <div className="space-y-2.5 max-h-[300px] overflow-y-auto pr-1">
-        {filteredComponents.map((comp) => {
-          const style = ROLE_STYLES[comp.role] ?? ROLE_STYLES.claim;
-          const isSelected = selectedId === comp.id;
-          const outgoing = data.relations.filter((r) => r.source_id === comp.id);
-          const incoming = data.relations.filter((r) => r.target_id === comp.id);
+        <div className="lg:col-span-6 space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
+          {filteredComponents.map((comp) => {
+            const style = ROLE_STYLES[comp.role] ?? ROLE_STYLES.claim;
+            const isSelected = selectedId === comp.id;
+            const outgoing = data.relations.filter((r) => r.source_id === comp.id);
+            const incoming = data.relations.filter((r) => r.target_id === comp.id);
 
-          return (
-            <div
-              key={comp.id}
-              onClick={() => setSelectedId(comp.id)}
-              className={`p-3.5 rounded-xl border cursor-pointer transition-all text-left ${
-                isSelected
-                  ? "bg-slate-800/90 border-indigo-500 ring-1 ring-indigo-500"
-                  : "bg-slate-900/50 border-slate-800 hover:border-slate-700"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center space-x-2">
-                  <span
-                    className={`text-[11px] font-semibold px-2 py-0.5 rounded-md border flex items-center space-x-1.5 ${style.badge}`}
-                  >
-                    <span className={`w-1.5 h-1.5 rounded-full ${style.dot}`} />
-                    <span>{style.label}</span>
-                  </span>
-                  <span className="text-[10px] font-mono text-slate-500">
-                    {comp.id} [{comp.start}:{comp.end}]
+            return (
+              <div
+                key={comp.id}
+                onClick={() => setSelectedId(comp.id)}
+                className={`p-3.5 rounded-md border cursor-pointer text-left ${
+                  isSelected
+                    ? "bg-[#FAF8F4] border-[#1E3A5F] ring-1 ring-[#1E3A5F]"
+                    : "bg-white border-[#E4DFD5] hover:border-[#C8C0B2]"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center space-x-2">
+                    <span
+                      className={`text-[11px] font-semibold px-2 py-0.5 rounded border inline-flex items-center space-x-1.5 ${style.badge}`}
+                    >
+                      <span className={`w-1.5 h-1.5 rounded-sm ${style.dot}`} />
+                      <span>{style.label}</span>
+                    </span>
+                    <span className="text-[11px] font-mono text-[#57534E]">
+                      {comp.id} [{comp.start}:{comp.end}]
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-[#57534E]">
+                    Conf:{" "}
+                    <span className="font-semibold text-[#18181B]">
+                      {Math.round(comp.confidence * 100)}%
+                    </span>
                   </span>
                 </div>
-                <span className="text-[11px] text-slate-400">
-                  Conf:{" "}
-                  <span className="font-semibold text-slate-200">
-                    {Math.round(comp.confidence * 100)}%
-                  </span>
-                </span>
-              </div>
 
-              <p className="mt-2 text-xs text-slate-200 leading-relaxed">
-                "{comp.text}"
-              </p>
+                <p className="mt-2 font-serif text-sm text-[#18181B] leading-relaxed">
+                  "{comp.text}"
+                </p>
 
-              {comp.evidence_note && (
-                <div className="mt-2 flex items-center space-x-1.5 text-[11px] text-slate-400">
-                  {comp.is_supported === false ? (
-                    <AlertTriangle className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
-                  ) : comp.has_concrete_evidence ? (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
-                  ) : (
-                    <Scale className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                  )}
-                  <span>{comp.evidence_note}</span>
-                </div>
-              )}
+                {comp.evidence_note && (
+                  <div className="mt-2 flex items-center space-x-1.5 text-[11px] text-[#57534E]">
+                    {comp.is_supported === false ? (
+                      <AlertTriangle className="w-3.5 h-3.5 text-amber-700 flex-shrink-0" />
+                    ) : comp.has_concrete_evidence ? (
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 flex-shrink-0" />
+                    ) : (
+                      <Scale className="w-3.5 h-3.5 text-[#57534E] flex-shrink-0" />
+                    )}
+                    <span>{comp.evidence_note}</span>
+                  </div>
+                )}
 
-              {(outgoing.length > 0 || incoming.length > 0) && (
-                <div className="mt-2.5 pt-2 border-t border-slate-800/80 space-y-1 text-[11px]">
-                  {outgoing.map((rel, i) => {
-                    const target = componentMap.get(rel.target_id);
-                    return (
-                      <div
-                        key={`out-${i}`}
-                        className="flex items-start space-x-1.5 text-slate-300"
-                      >
-                        <GitBranch className="w-3.5 h-3.5 text-indigo-400 mt-0.5 flex-shrink-0" />
-                        <span>
-                          <span className="font-semibold uppercase text-indigo-300">
-                            {rel.relation}
-                          </span>{" "}
-                          <span className="font-mono text-slate-400">
-                            {rel.target_id}
+                {(outgoing.length > 0 || incoming.length > 0) && (
+                  <div className="mt-2.5 pt-2 border-t border-[#EAE5DC] space-y-1 text-[11px]">
+                    {outgoing.map((rel, i) => {
+                      const target = componentMap.get(rel.target_id);
+                      return (
+                        <div
+                          key={`out-${i}`}
+                          className="flex items-start space-x-1.5 text-[#27272A]"
+                        >
+                          <GitBranch className="w-3.5 h-3.5 text-[#1E3A5F] mt-0.5 flex-shrink-0" />
+                          <span>
+                            <span className="font-semibold uppercase text-[#1E3A5F]">
+                              {rel.relation}
+                            </span>{" "}
+                            <span className="font-mono text-[#57534E]">
+                              {rel.target_id}
+                            </span>
+                            {target
+                              ? `: "${target.text.slice(0, 80)}${
+                                  target.text.length > 80 ? "..." : ""
+                                }"`
+                              : ""}
                           </span>
-                          {target ? `: "${target.text.slice(0, 80)}${target.text.length > 80 ? "..." : ""}"` : ""}
-                        </span>
-                      </div>
-                    );
-                  })}
-                  {incoming.map((rel, i) => {
-                    const src = componentMap.get(rel.source_id);
-                    return (
-                      <div
-                        key={`in-${i}`}
-                        className="flex items-start space-x-1.5 text-slate-400"
-                      >
-                        <GitBranch className="w-3.5 h-3.5 text-emerald-400 mt-0.5 flex-shrink-0" />
-                        <span>
-                          <span className="font-mono text-slate-300">
-                            {rel.source_id}
-                          </span>{" "}
-                          <span className="font-semibold text-emerald-300">
-                            {rel.relation}
-                          </span>{" "}
-                          this
-                          {src ? `: "${src.text.slice(0, 70)}${src.text.length > 70 ? "..." : ""}"` : ""}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          );
-        })}
+                        </div>
+                      );
+                    })}
+                    {incoming.map((rel, i) => {
+                      const src = componentMap.get(rel.source_id);
+                      return (
+                        <div
+                          key={`in-${i}`}
+                          className="flex items-start space-x-1.5 text-[#57534E]"
+                        >
+                          <GitBranch className="w-3.5 h-3.5 text-emerald-700 mt-0.5 flex-shrink-0" />
+                          <span>
+                            <span className="font-mono text-[#18181B]">
+                              {rel.source_id}
+                            </span>{" "}
+                            <span className="font-semibold text-emerald-800">
+                              {rel.relation}
+                            </span>{" "}
+                            this
+                            {src
+                              ? `: "${src.text.slice(0, 70)}${
+                                  src.text.length > 70 ? "..." : ""
+                                }"`
+                              : ""}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

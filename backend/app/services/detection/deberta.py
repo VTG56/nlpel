@@ -150,7 +150,7 @@ class DebertaDetectionProvider(DetectionProvider):
             if end_idx - start_idx >= 3:
                 spans.append((start_idx, end_idx))
 
-        detected_spans: List[DetectedSpan] = []
+        raw_classified = []
 
         for start, end in spans:
             span_text = text[start:end]
@@ -171,18 +171,36 @@ class DebertaDetectionProvider(DetectionProvider):
             span_probs = mean_probs[start:end]
             detection_conf = float(np.mean(span_probs)) if len(span_probs) > 0 else self.threshold
 
-            # Classify technique using Model B (returns technique, technique_confidence, explanation)
-            technique, technique_conf, explanation = self.technique_classifier.classify(text, span_text, start, end)
+            # Classify technique using Model B
+            technique, technique_conf, context = self.technique_classifier.classify_technique(
+                text, span_text, start, end
+            )
+            raw_classified.append(
+                {
+                    "span_text": span_text,
+                    "start": start,
+                    "end": end,
+                    "technique": technique,
+                    "detection_conf": detection_conf,
+                    "confidence": technique_conf,
+                    "context": context,
+                }
+            )
 
+        explanations = self.technique_classifier.generate_explanations_batch(raw_classified)
+
+        detected_spans: List[DetectedSpan] = []
+        for item, (explanation, explanation_provider) in zip(raw_classified, explanations):
             detected_spans.append(
                 DetectedSpan(
-                    text=span_text,
-                    start=start,
-                    end=end,
-                    technique=technique,
-                    detection_confidence=round(detection_conf, 2),
-                    technique_confidence=round(technique_conf, 2),
-                    explanation=explanation
+                    text=item["span_text"],
+                    start=item["start"],
+                    end=item["end"],
+                    technique=item["technique"],
+                    detection_confidence=round(item["detection_conf"], 2),
+                    technique_confidence=round(item["confidence"], 2),
+                    explanation=explanation,
+                    explanation_provider=explanation_provider,
                 )
             )
 

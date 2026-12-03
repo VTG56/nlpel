@@ -1,25 +1,31 @@
-import React from 'react';
-import { ALL_TECHNIQUES, getTechniqueColors } from '../utils/techniqueColors';
+import React from "react";
+import { ALL_TECHNIQUES, getTechniqueColors } from "../utils/techniqueColors";
 
-export const Legend: React.FC = () => {
+interface LegendProps {
+  activeTechniques?: string[];
+}
+
+export const Legend: React.FC<LegendProps> = ({ activeTechniques }) => {
+  const techniquesToShow =
+    activeTechniques && activeTechniques.length > 0 ? activeTechniques : ALL_TECHNIQUES;
+
   return (
-    <div className="flex flex-wrap items-center gap-2 mb-4 p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs shadow-inner">
-      <span className="font-semibold text-slate-300 mr-1 flex items-center gap-1">
-        <span>Technique Legend</span>
-        <span className="text-[10px] text-indigo-400 font-normal">({ALL_TECHNIQUES.length} classes)</span>:
+    <div className="flex flex-wrap items-center gap-1.5 mb-4 p-3 rounded-md bg-[#FAF8F4] border border-[#E4DFD5] text-[11px]">
+      <span className="font-semibold text-[#57534E] mr-1">
+        Techniques ({techniquesToShow.length}):
       </span>
-      {ALL_TECHNIQUES.map((tech) => {
+      {techniquesToShow.map((tech) => {
         const colors = getTechniqueColors(tech);
         const displayName = tech.replace(/[_,-]/g, " ");
         return (
-          <div
+          <span
             key={tech}
-            className={`px-2.5 py-1 rounded-lg border ${colors.bg} ${colors.border} ${colors.text} flex items-center space-x-1.5 shadow-sm transition-all hover:scale-[1.02]`}
+            className={`px-2 py-0.5 rounded border ${colors.badge} inline-flex items-center space-x-1.5`}
             title={tech}
           >
-            <span className={`w-2 h-2 rounded-full ${colors.dotBg} flex-shrink-0`} />
+            <span className={`w-1.5 h-1.5 rounded-sm ${colors.dotBg} flex-shrink-0`} />
             <span className="font-medium">{displayName}</span>
-          </div>
+          </span>
         );
       })}
     </div>

@@ -188,14 +188,14 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FAF8F4] text-[#18181B] flex flex-col font-sans">
       <Header
         isMock={analysisResult?.is_mock ?? false}
         backendHealthy={backendHealthy}
         historyCount={historyItems.length}
         onShowHistory={analysisResult ? handleShowHistory : undefined}
       />
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         {!analysisResult ? (
           <>
             <InputSection
@@ -208,7 +208,10 @@ export function App() {
               onClear={handleClear}
             />
             {error && (
-              <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-sm">
+              <div
+                role="alert"
+                className="mt-4 p-4 bg-rose-50 border border-rose-300 rounded-md text-rose-900 text-sm"
+              >
                 {error}
               </div>
             )}

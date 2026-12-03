@@ -39,10 +39,16 @@ async def analyze_text(request: AnalyzeRequest):
 
     provider = get_detector()
     detections = provider.detect(request.text)
+    providers = [d.explanation_provider for d in detections if d.explanation_provider]
+    primary_expl_provider = next(
+        (p for p in providers if p != "Local fallback"),
+        providers[0] if providers else None,
+    )
 
     return AnalyzeResponse(
         original_text=request.text,
         detections=detections,
         is_mock=provider.is_mock,
-        model_version=provider.model_version
+        model_version=provider.model_version,
+        explanation_provider=primary_expl_provider,
     )

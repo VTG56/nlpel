@@ -28,33 +28,33 @@ const FALLACY_STYLES: Record<
 > = {
   "Ad Hominem": {
     label: "Ad Hominem",
-    badge: "bg-rose-500/15 text-rose-300 border-rose-500/30",
-    highlight: "bg-rose-500/25 border-b-2 border-rose-400 text-rose-100",
-    dot: "bg-rose-400",
+    badge: "bg-rose-50 text-rose-900 border-rose-300",
+    highlight: "bg-rose-50 border-b-2 border-rose-700 text-[#18181B]",
+    dot: "bg-rose-700",
   },
   "False Dilemma": {
     label: "False Dilemma",
-    badge: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-    highlight: "bg-amber-500/25 border-b-2 border-amber-400 text-amber-100",
-    dot: "bg-amber-400",
+    badge: "bg-amber-50 text-amber-900 border-amber-300",
+    highlight: "bg-amber-50 border-b-2 border-amber-700 text-[#18181B]",
+    dot: "bg-amber-700",
   },
   "Straw Man": {
     label: "Straw Man",
-    badge: "bg-violet-500/15 text-violet-300 border-violet-500/30",
-    highlight: "bg-violet-500/25 border-b-2 border-violet-400 text-violet-100",
-    dot: "bg-violet-400",
+    badge: "bg-violet-50 text-violet-900 border-violet-300",
+    highlight: "bg-violet-50 border-b-2 border-violet-700 text-[#18181B]",
+    dot: "bg-violet-700",
   },
   Uncertain: {
     label: "Uncertain",
-    badge: "bg-slate-600/25 text-slate-300 border-slate-500/40",
-    highlight: "bg-slate-700/35 border-b-2 border-dashed border-slate-400 text-slate-200",
-    dot: "bg-slate-400",
+    badge: "bg-stone-100 text-stone-800 border-stone-300",
+    highlight: "bg-stone-100 border-b-2 border-dashed border-stone-500 text-[#18181B]",
+    dot: "bg-stone-600",
   },
   "No Fallacy": {
     label: "No Fallacy",
-    badge: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-    highlight: "bg-emerald-500/10 border-b border-emerald-500/40 text-slate-200",
-    dot: "bg-emerald-400",
+    badge: "bg-emerald-50 text-emerald-900 border-emerald-300",
+    highlight: "bg-emerald-50/70 border-b border-emerald-600 text-[#18181B]",
+    dot: "bg-emerald-700",
   },
 };
 
@@ -75,9 +75,7 @@ export const LogicalFallacyPanel: React.FC<LogicalFallacyPanelProps> = ({
     try {
       const res = await detectFallacies(originalText);
       setData(res);
-      const firstFlagged = res.detections.find(
-        (d) => d.label !== "No Fallacy"
-      );
+      const firstFlagged = res.detections.find((d) => d.label !== "No Fallacy");
       setSelectedId(firstFlagged?.id ?? res.detections[0]?.id ?? null);
       onDataLoaded?.(res);
     } catch (err: any) {
@@ -106,11 +104,11 @@ export const LogicalFallacyPanel: React.FC<LogicalFallacyPanelProps> = ({
   if (isLoading) {
     return (
       <div className="py-16 text-center space-y-3">
-        <Loader2 className="w-7 h-7 animate-spin text-indigo-400 mx-auto" />
-        <p className="text-sm text-slate-300 font-medium">
+        <Loader2 className="w-6 h-6 animate-spin text-[#1E3A5F] mx-auto" />
+        <p className="text-sm text-[#18181B] font-medium">
           Evaluating passages for logical fallacies...
         </p>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-[#57534E]">
           Checking Ad Hominem, False Dilemma, and Straw Man with surrounding context
         </p>
       </div>
@@ -119,17 +117,21 @@ export const LogicalFallacyPanel: React.FC<LogicalFallacyPanelProps> = ({
 
   if (error) {
     return (
-      <div className="p-5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs space-y-3">
+      <div
+        role="alert"
+        className="p-4 rounded-md bg-rose-50 border border-rose-300 text-rose-950 text-xs space-y-3"
+      >
         <div className="flex items-start space-x-2.5">
-          <ShieldAlert className="w-4 h-4 text-rose-400 flex-shrink-0 mt-0.5" />
+          <ShieldAlert className="w-4 h-4 text-rose-700 flex-shrink-0 mt-0.5" />
           <div>
             <p className="font-semibold">Logical Fallacy Detection Error</p>
-            <p className="mt-1 text-rose-200/80">{error}</p>
+            <p className="mt-1 text-rose-900">{error}</p>
           </div>
         </div>
         <button
+          type="button"
           onClick={runDetection}
-          className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 inline-flex items-center space-x-1.5 border border-slate-700"
+          className="px-3 py-1.5 rounded border border-[#D6CFC2] bg-white hover:bg-[#FAF8F4] text-[#18181B] inline-flex items-center space-x-1.5 cursor-pointer"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>Retry Fallacy Check</span>
@@ -156,7 +158,7 @@ export const LogicalFallacyPanel: React.FC<LogicalFallacyPanelProps> = ({
       }
       if (det.start > cursor) {
         nodes.push(
-          <span key={`plain-${cursor}-${det.start}`} className="text-slate-400">
+          <span key={`plain-${cursor}-${det.start}`} className="text-[#18181B]">
             {originalText.slice(cursor, det.start)}
           </span>
         );
@@ -169,13 +171,13 @@ export const LogicalFallacyPanel: React.FC<LogicalFallacyPanelProps> = ({
         <mark
           key={det.id}
           onClick={() => setSelectedId(det.id)}
-          className={`${style.highlight} px-1 py-0.5 rounded cursor-pointer transition-all ${
-            isSelected ? "ring-2 ring-white/70 shadow-md" : "hover:opacity-90"
+          className={`${style.highlight} px-1 py-0.5 rounded-sm cursor-pointer ${
+            isSelected ? "ring-2 ring-[#1E3A5F]" : "hover:brightness-95"
           }`}
           title={`${style.label} (${det.granularity}, ${Math.round(det.confidence * 100)}%)`}
         >
           {originalText.slice(det.start, det.end)}
-          <span className="ml-1.5 px-1.5 py-0.2 rounded bg-slate-950/90 text-[10px] font-sans uppercase tracking-wide border border-slate-700/80 text-slate-200">
+          <span className="ml-1.5 px-1.5 py-0.5 rounded bg-white text-[10px] font-sans uppercase tracking-wide border border-[#D6CFC2] text-[#18181B] font-semibold">
             {style.label}
           </span>
         </mark>
@@ -186,22 +188,26 @@ export const LogicalFallacyPanel: React.FC<LogicalFallacyPanelProps> = ({
 
     if (cursor < originalText.length) {
       nodes.push(
-        <span key={`plain-${cursor}-end`} className="text-slate-400">
+        <span key={`plain-${cursor}-end`} className="text-[#18181B]">
           {originalText.slice(cursor)}
         </span>
       );
     }
 
-    return <div className="whitespace-pre-wrap text-sm leading-relaxed">{nodes}</div>;
+    return (
+      <div className="whitespace-pre-wrap font-serif text-[16px] leading-[1.8]">
+        {nodes}
+      </div>
+    );
   };
 
   return (
-    <div className="space-y-4">
-      <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-200 flex items-start space-x-2.5">
-        <Info className="w-4 h-4 text-indigo-400 flex-shrink-0 mt-0.5" />
+    <div className="space-y-5">
+      <div className="p-3 rounded-md bg-[#EEF3F8] border border-[#C8D5E3] text-xs text-[#1E3A5F] flex items-start space-x-2.5">
+        <Info className="w-4 h-4 text-[#1E3A5F] flex-shrink-0 mt-0.5" />
         <div>
           <span className="font-medium">{data.disclaimer}</span>
-          <span className="ml-2 text-[10px] font-mono text-indigo-300/80">
+          <span className="ml-2 text-[11px] font-mono text-[#57534E]">
             ({data.model_version})
           </span>
         </div>
@@ -210,11 +216,12 @@ export const LogicalFallacyPanel: React.FC<LogicalFallacyPanelProps> = ({
       {/* Filter Badges */}
       <div className="flex flex-wrap gap-2 text-xs">
         <button
+          type="button"
           onClick={() => setLabelFilter("all")}
-          className={`px-2.5 py-1 rounded-lg border transition-colors ${
+          className={`px-2.5 py-1 rounded border cursor-pointer ${
             labelFilter === "all"
-              ? "bg-indigo-600 text-white border-indigo-500"
-              : "bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700"
+              ? "bg-[#1E3A5F] text-white border-[#1E3A5F]"
+              : "bg-white text-[#18181B] border-[#D6CFC2] hover:bg-[#FAF8F4]"
           }`}
         >
           All ({data.summary.total_units})
@@ -232,14 +239,15 @@ export const LogicalFallacyPanel: React.FC<LogicalFallacyPanelProps> = ({
           return (
             <button
               key={lbl}
+              type="button"
               onClick={() => setLabelFilter(labelFilter === lbl ? "all" : lbl)}
-              className={`px-2.5 py-1 rounded-lg border flex items-center space-x-1.5 transition-all ${
+              className={`px-2.5 py-1 rounded border inline-flex items-center space-x-1.5 cursor-pointer ${
                 labelFilter === lbl
-                  ? "ring-1 ring-white/60 " + style.badge
-                  : style.badge + " opacity-85 hover:opacity-100"
+                  ? "ring-2 ring-[#1E3A5F] " + style.badge
+                  : style.badge + " hover:brightness-95"
               }`}
             >
-              <span className={`w-1.5 h-1.5 rounded-full ${style.dot}`} />
+              <span className={`w-1.5 h-1.5 rounded-sm ${style.dot}`} />
               <span>
                 {style.label} ({count})
               </span>
@@ -248,82 +256,86 @@ export const LogicalFallacyPanel: React.FC<LogicalFallacyPanelProps> = ({
         })}
       </div>
 
-      {/* Highlighted Source Text */}
-      <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 max-h-[240px] overflow-y-auto">
-        {data.detections.length > 0 ? (
-          renderHighlightedPassage()
-        ) : (
-          <p className="text-xs text-slate-500">No text passages to evaluate.</p>
-        )}
-      </div>
+      {/* Side-by-Side Passage & Evaluated Fallacy Units */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="lg:col-span-7 p-5 rounded-md bg-white border border-[#E4DFD5] max-h-[540px] overflow-y-auto">
+          <h4 className="text-xs font-semibold uppercase tracking-wide text-[#57534E] mb-3 pb-2 border-b border-[#EAE5DC]">
+            Source Text by Evaluated Unit
+          </h4>
+          {data.detections.length > 0 ? (
+            renderHighlightedPassage()
+          ) : (
+            <p className="text-xs text-[#57534E]">No text passages to evaluate.</p>
+          )}
+        </div>
 
-      {/* Per-Unit Fallacy Cards */}
-      <div className="space-y-2.5 max-h-[300px] overflow-y-auto pr-1">
-        {filtered.map((det) => {
-          const style = FALLACY_STYLES[det.label] ?? FALLACY_STYLES.Uncertain;
-          const isSelected = selectedId === det.id;
-          const exactSource =
-            det.start >= 0 && det.end <= originalText.length
-              ? originalText.slice(det.start, det.end)
-              : det.text;
+        <div className="lg:col-span-5 space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
+          {filtered.map((det) => {
+            const style = FALLACY_STYLES[det.label] ?? FALLACY_STYLES.Uncertain;
+            const isSelected = selectedId === det.id;
+            const exactSource =
+              det.start >= 0 && det.end <= originalText.length
+                ? originalText.slice(det.start, det.end)
+                : det.text;
 
-          return (
-            <div
-              key={det.id}
-              onClick={() => setSelectedId(det.id)}
-              className={`p-3.5 rounded-xl border cursor-pointer transition-all text-left ${
-                isSelected
-                  ? "bg-slate-800/90 border-indigo-500 ring-1 ring-indigo-500"
-                  : "bg-slate-900/50 border-slate-800 hover:border-slate-700"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={`text-[11px] font-semibold px-2 py-0.5 rounded-md border flex items-center space-x-1.5 ${style.badge}`}
-                  >
-                    <span className={`w-1.5 h-1.5 rounded-full ${style.dot}`} />
-                    <span>{style.label}</span>
-                  </span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-950 text-slate-400 border border-slate-800">
-                    {det.granularity === "argument" ? "2-sentence argument" : "sentence"}
-                  </span>
-                  <span className="text-[10px] font-mono text-slate-500">
-                    [{det.start}:{det.end}]
+            return (
+              <div
+                key={det.id}
+                onClick={() => setSelectedId(det.id)}
+                className={`p-3.5 rounded-md border cursor-pointer text-left ${
+                  isSelected
+                    ? "bg-[#FAF8F4] border-[#1E3A5F] ring-1 ring-[#1E3A5F]"
+                    : "bg-white border-[#E4DFD5] hover:border-[#C8C0B2]"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={`text-[11px] font-semibold px-2 py-0.5 rounded border inline-flex items-center space-x-1.5 ${style.badge}`}
+                    >
+                      <span className={`w-1.5 h-1.5 rounded-sm ${style.dot}`} />
+                      <span>{style.label}</span>
+                    </span>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#FAF8F4] text-[#57534E] border border-[#E4DFD5]">
+                      {det.granularity === "argument" ? "2-sentence argument" : "sentence"}
+                    </span>
+                    <span className="text-[10px] font-mono text-[#78716C]">
+                      [{det.start}:{det.end}]
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-[#57534E]">
+                    Conf:{" "}
+                    <span className="font-semibold text-[#18181B]">
+                      {Math.round(det.confidence * 100)}%
+                    </span>
                   </span>
                 </div>
-                <span className="text-[11px] text-slate-400">
-                  Conf:{" "}
-                  <span className="font-semibold text-slate-200">
-                    {Math.round(det.confidence * 100)}%
-                  </span>
-                </span>
-              </div>
 
-              <p className="mt-2 text-xs text-slate-100 leading-relaxed">
-                "{exactSource}"
-              </p>
-
-              {det.surrounding_context && (
-                <p className="mt-1.5 text-[11px] text-slate-400 leading-relaxed">
-                  <span className="text-slate-500 font-medium">Context:</span>{" "}
-                  {det.surrounding_context}
+                <p className="mt-2 font-serif text-sm text-[#18181B] leading-relaxed">
+                  "{exactSource}"
                 </p>
-              )}
 
-              <div className="mt-2 flex items-start space-x-1.5 text-[11px] text-slate-400">
-                {det.abstained ? (
-                  <HelpCircle className="w-3.5 h-3.5 text-slate-400 flex-shrink-0 mt-0.5" />
-                ) : det.label === "No Fallacy" ? (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 mt-0.5" />
-                ) : (
-                  <Scale className="w-3.5 h-3.5 text-amber-400 flex-shrink-0 mt-0.5" />
+                {det.surrounding_context && (
+                  <p className="mt-1.5 text-[11px] text-[#57534E] leading-relaxed">
+                    <span className="font-medium text-[#18181B]">Context:</span>{" "}
+                    {det.surrounding_context}
+                  </p>
                 )}
-                <span>{det.explanation}</span>
+
+                <div className="mt-2 flex items-start space-x-1.5 text-[11px] text-[#57534E]">
+                  {det.abstained ? (
+                    <HelpCircle className="w-3.5 h-3.5 text-[#57534E] flex-shrink-0 mt-0.5" />
+                  ) : det.label === "No Fallacy" ? (
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 flex-shrink-0 mt-0.5" />
+                  ) : (
+                    <Scale className="w-3.5 h-3.5 text-amber-700 flex-shrink-0 mt-0.5" />
+                  )}
+                  <span>{det.explanation}</span>
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </div>
   );
